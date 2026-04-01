@@ -1,0 +1,431 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#00D68F;--gg:rgba(0,214,143,0.15);
+  --nv2:#111827;--nv3:#1A2235;--nv4:#222D42;
+  --tx:#F0F4FF;--tx2:#8B9BC8;--tx3:#4A5880;
+  --rd:#FF4F5E;--gld:#FFB800;--cd:#161E30;--pur:#8A63FF;
+  font-family:'DM Sans',sans-serif;
+}
+body{background:#0d1219;overflow:hidden}
+.app{width:100%;height:540px;overflow:hidden}
+.nav-tabs{display:flex;justify-content:center;gap:6px;padding:11px 8px 8px}
+.nav-tab{padding:5px 14px;border-radius:99px;font-size:11px;font-weight:500;cursor:pointer;transition:all .2s;border:1px solid transparent;white-space:nowrap}
+.nav-tab.active{background:var(--g);color:#0A0F1E}
+.nav-tab:not(.active){background:rgba(255,255,255,.04);color:var(--tx2);border-color:rgba(255,255,255,.08)}
+.screens{display:flex;height:480px;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.screen{min-width:100%;height:100%;display:flex;justify-content:center;align-items:flex-start;padding:5px 10px;gap:10px}
+.phone{width:224px;height:452px;background:var(--nv2);border-radius:28px;border:1.5px solid rgba(255,255,255,.1);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.7);flex-shrink:0}
+.notch{width:68px;height:6px;background:rgba(255,255,255,.12);border-radius:99px;margin:9px auto 0}
+.pc{height:calc(100% - 25px);overflow-y:auto;overflow-x:hidden}
+.pc::-webkit-scrollbar{width:0}
+.slabel{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--tx3);writing-mode:vertical-rl;letter-spacing:.08em;text-transform:uppercase;opacity:.5;display:flex;align-items:center;gap:5px;padding:4px 0;align-self:center}
+.snum{width:19px;height:19px;border-radius:50%;background:var(--gg);border:1px solid var(--g);color:var(--g);font-size:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;writing-mode:horizontal-tb;flex-shrink:0}
+.hd{padding:12px 11px 0}
+.htitle{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--tx)}
+.hsub{font-size:8px;color:var(--tx2);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:99px;font-size:7.5px;font-weight:600;font-family:'Syne',sans-serif}
+.pg{background:rgba(0,214,143,.14);color:var(--g);border:1px solid rgba(0,214,143,.25)}
+.pgld{background:rgba(255,184,0,.12);color:var(--gld);border:1px solid rgba(255,184,0,.2)}
+.prd{background:rgba(255,79,94,.12);color:var(--rd);border:1px solid rgba(255,79,94,.2)}
+.pb{background:rgba(55,138,221,.12);color:#378ADD;border:1px solid rgba(55,138,221,.2)}
+.pp{background:rgba(138,99,255,.12);color:var(--pur);border:1px solid rgba(138,99,255,.2)}
+.sep{height:1px;background:rgba(255,255,255,.05);margin:8px 11px}
+
+/* BRACKET */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.bracket-tabs{display:flex;margin:8px 10px 0;gap:5px}
+.bt{flex:1;padding:5px;border-radius:7px;text-align:center;font-size:8px;font-weight:600;cursor:pointer;font-family:'Syne',sans-serif}
+.bt.on{background:var(--g);color:#0A0F1E}
+.bt.off{background:rgba(255,255,255,.04);color:var(--tx2);border:1px solid rgba(255,255,255,.08)}
+.bracket-wrap{padding:8px 6px 0;overflow-x:auto}
+.bracket-inner{display:flex;gap:0;min-width:320px}
+.round-col{display:flex;flex-direction:column;flex:1;min-width:95px}
+.round-label{font-size:7px;color:var(--tx3);letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-bottom:5px;font-family:'Syne',sans-serif}
+.bmatches{display:flex;flex-direction:column;gap:5px;justify-content:space-around;flex:1}
+.bmatch{border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:var(--cd)}
+.bmatch.live{border-color:rgba(0,214,143,.35)}
+.bm-live-dot{position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--g);animation:pulse 1.5s infinite}
+.bm-team{display:flex;align-items:center;gap:5px;padding:5px 7px;position:relative}
+.bm-team:first-child{border-bottom:1px solid rgba(255,255,255,.05)}
+.bm-avatar{font-size:11px;flex-shrink:0}
+.bm-name{font-size:8px;font-weight:600;color:var(--tx2);font-family:'Syne',sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm-name.win{color:var(--g)}
+.bm-score{font-size:10px;font-weight:800;color:var(--tx);font-family:'Syne',sans-serif}
+.bm-score.win{color:var(--g)}
+.bm-score.man{color:var(--rd)}
+.connectors{display:flex;flex-direction:column;justify-content:space-around;padding:24px 2px 0;gap:2px}
+.conn{height:56px;width:8px;border-right:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);border-radius:0 4px 4px 0}
+.final-match{margin:5px 10px 0;border-radius:10px;overflow:hidden;border:1.5px solid rgba(255,184,0,.3);background:rgba(255,184,0,.04)}
+.final-label{text-align:center;padding:4px;font-size:7px;font-weight:700;color:var(--gld);font-family:'Syne',sans-serif;letter-spacing:.1em;border-bottom:1px solid rgba(255,184,0,.15)}
+.legend-row{margin:5px 11px;font-size:7.5px;color:var(--tx3);display:flex;align-items:center;gap:8px}
+
+/* POULES */
+.group-tabs{display:flex;gap:5px;padding:7px 11px 0;overflow-x:auto}
+.group-tabs::-webkit-scrollbar{height:0}
+.gtab{padding:4px 10px;border-radius:7px;font-size:9px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;flex-shrink:0;white-space:nowrap}
+.gtab.on{background:var(--g);color:#0A0F1E}
+.gtab.off{background:rgba(255,255,255,.04);color:var(--tx2);border:1px solid rgba(255,255,255,.08)}
+.poule-table{margin:7px 11px 0;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.pt-head{display:grid;grid-template-columns:1fr 24px 24px 24px 24px 28px;padding:5px 9px;background:rgba(255,255,255,.04);font-size:7px;color:var(--tx3);letter-spacing:.05em;text-transform:uppercase;font-family:'Syne',sans-serif}
+.pt-row{display:grid;grid-template-columns:1fr 24px 24px 24px 24px 28px;padding:7px 9px;border-top:1px solid rgba(255,255,255,.04);align-items:center}
+.pt-row.q{background:rgba(0,214,143,.05)}
+.pt-team{display:flex;align-items:center;gap:5px}
+.pt-pos{font-size:8px;color:var(--tx3);font-weight:700;font-family:'Syne',sans-serif;width:12px}
+.pt-pos.gold{color:var(--gld)}.pt-pos.sil{color:#B4B2A9}
+.pt-avatar{font-size:11px}
+.pt-name{font-size:9px;font-weight:600;color:var(--tx);font-family:'Syne',sans-serif}
+.pt-name.q{color:var(--g)}
+.pt-num{font-size:9px;color:var(--tx2);text-align:center;font-family:'Syne',sans-serif}
+.pt-pts{font-size:10px;font-weight:800;color:var(--tx);text-align:center;font-family:'Syne',sans-serif}
+.pt-pts.top{color:var(--g)}
+.fb{width:12px;height:12px;border-radius:3px;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif}
+.fb-v{background:rgba(0,214,143,.2);color:var(--g)}
+.fb-d{background:rgba(255,79,94,.15);color:var(--rd)}
+.fb-n{background:rgba(255,255,255,.08);color:var(--tx3)}
+.mcard{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:var(--cd);border:1px solid rgba(255,255,255,.07);margin-bottom:5px}
+.mcard.man{border-color:rgba(255,79,94,.2)}
+.mc-teams{flex:1}
+.mc-row{display:flex;align-items:center;gap:5px;padding:2px 0}
+.mc-name{font-size:9px;font-weight:600;color:var(--tx);font-family:'Syne',sans-serif;flex:1}
+.mc-score{font-size:11px;font-weight:800;font-family:'Syne',sans-serif}
+.mc-score.win{color:var(--g)}.mc-score.los{color:var(--tx3)}.mc-score.man{color:var(--rd)}
+.mc-vs{font-size:7px;color:var(--tx3);padding:1px 0}
+.mc-badge{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.mc-time{font-size:7px;color:var(--tx3)}
+
+/* CLASSEMENT */
+.cl-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.cl-row:last-child{border:none}
+.cl-pos{width:16px;font-size:10px;font-weight:800;color:var(--tx3);font-family:'Syne',sans-serif;text-align:center;flex-shrink:0}
+.cl-pos.gold{color:var(--gld)}.cl-pos.sil{color:#B4B2A9}.cl-pos.bron{color:#CD7F32}
+.cl-avatar{font-size:14px;flex-shrink:0}
+.cl-info{flex:1;min-width:0}
+.cl-name{font-size:10px;font-weight:700;color:var(--tx);font-family:'Syne',sans-serif}
+.cl-form{display:flex;gap:2px;margin-top:2px}
+.cl-pts{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--tx)}
+.cl-pts.lead{color:var(--g)}
+.cl-diff{font-size:8px;color:var(--tx3)}
+.cl-diff.pos{color:var(--g)}
+
+/* STATS */
+.motm-card{margin:8px 11px 0;padding:10px;border-radius:10px;background:linear-gradient(135deg,rgba(255,184,0,.08),rgba(255,184,0,.03));border:1px solid rgba(255,184,0,.2);display:flex;align-items:center;gap:10px}
+.scorer-card{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;background:var(--cd);border:1px solid rgba(255,255,255,.07);margin-bottom:6px}
+.sc-rank{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--tx3);width:18px;flex-shrink:0;text-align:center}
+.sc-rank.gold{color:var(--gld)}.sc-rank.sil{color:#B4B2A9}.sc-rank.bron{color:#CD7F32}
+.sc-avatar{font-size:16px;flex-shrink:0}
+.sc-info{flex:1}
+.sc-name{font-size:10px;font-weight:700;color:var(--tx);font-family:'Syne',sans-serif}
+.sc-team{font-size:8px;color:var(--tx3);margin-top:1px}
+.sc-count{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--g)}
+.sc-label{font-size:7px;color:var(--tx3);text-align:right}
+</style>
+
+<div class="app">
+  <div class="nav-tabs" id="navTabs">
+    <div class="nav-tab active" onclick="goTo(0)">⑫ Bracket élimination</div>
+    <div class="nav-tab" onclick="goTo(1)">⑬ Phase de poules</div>
+    <div class="nav-tab" onclick="goTo(2)">⑭ Classement champ.</div>
+    <div class="nav-tab" onclick="goTo(3)">⑮ Stats & buteurs</div>
+  </div>
+  <div class="screens" id="screens">
+
+    <!-- BRACKET -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="htitle">Bracket interactif</div>
+            <div style="display:flex;align-items:center;gap:5px;margin-top:3px">
+              <div class="pill pg">● Live</div>
+              <div class="pill pgld">QDF en cours</div>
+              <div class="pill pb">WebSocket</div>
+            </div>
+          </div>
+          <div class="bracket-tabs">
+            <div class="bt on">Winners bracket</div>
+            <div class="bt off">Losers bracket</div>
+          </div>
+          <div class="bracket-wrap">
+            <div class="bracket-inner">
+              <!-- Quarts -->
+              <div class="round-col">
+                <div class="round-label">Quarts de finale</div>
+                <div class="bmatches">
+                  <div class="bmatch live" style="position:relative">
+                    <div class="bm-live-dot"></div>
+                    <div class="bm-team"><span class="bm-avatar">🦅</span><span class="bm-name win">Roland</span><span class="bm-score win">3</span></div>
+                    <div class="bm-team"><span class="bm-avatar">⚡</span><span class="bm-name">Kofi</span><span class="bm-score">1</span></div>
+                  </div>
+                  <div class="bmatch">
+                    <div class="bm-team"><span class="bm-avatar">🦁</span><span class="bm-name win">Axel</span><span class="bm-score win">2</span></div>
+                    <div class="bm-team"><span class="bm-avatar">🔥</span><span class="bm-name">Master</span><span class="bm-score man">0</span></div>
+                  </div>
+                  <div class="bmatch">
+                    <div class="bm-team"><span class="bm-avatar">💎</span><span class="bm-name">Diamond</span><span class="bm-score" style="color:var(--tx3)">–</span></div>
+                    <div class="bm-team"><span class="bm-avatar">🐺</span><span class="bm-name">WolfFC</span><span class="bm-score" style="color:var(--tx3)">–</span></div>
+                  </div>
+                  <div class="bmatch">
+                    <div class="bm-team"><span class="bm-avatar">🦊</span><span class="bm-name">FoxStriker</span><span class="bm-score" style="color:var(--tx3)">–</span></div>
+                    <div class="bm-team"><span class="bm-avatar">🐉</span><span class="bm-name">DragonGK</span><span class="bm-score" style="color:var(--tx3)">–</span></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Connecteurs -->
+              <div class="connectors">
+                <div class="conn"></div>
+                <div class="conn" style="border-color:rgba(255,255,255,.06)"></div>
+                <div class="conn" style="border-color:rgba(255,255,255,.06)"></div>
+                <div class="conn" style="border-color:rgba(255,255,255,.06)"></div>
+              </div>
+              <!-- Demies -->
+              <div class="round-col">
+                <div class="round-label">Demi-finales</div>
+                <div class="bmatches">
+                  <div class="bmatch">
+                    <div class="bm-team"><span class="bm-avatar">🦅</span><span class="bm-name">Roland</span><span class="bm-score" style="color:var(--tx3)">?</span></div>
+                    <div class="bm-team"><span class="bm-avatar">🦁</span><span class="bm-name">Axel</span><span class="bm-score" style="color:var(--tx3)">?</span></div>
+                  </div>
+                  <div class="bmatch">
+                    <div class="bm-team"><span class="bm-avatar" style="opacity:.3">?</span><span class="bm-name" style="color:var(--tx3)">TBD</span><span class="bm-score" style="color:var(--tx3)">–</span></div>
+                    <div class="bm-team"><span class="bm-avatar" style="opacity:.3">?</span><span class="bm-name" style="color:var(--tx3)">TBD</span><span class="bm-score" style="color:var(--tx3)">–</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="final-match">
+            <div class="final-label">★ FINALE</div>
+            <div class="bm-team" style="padding:7px 12px"><span class="bm-avatar" style="opacity:.25;font-size:12px">?</span><span class="bm-name" style="color:var(--tx3);font-size:9px">À déterminer</span><span class="bm-score" style="color:var(--tx3)">–</span></div>
+            <div class="bm-team" style="padding:7px 12px;border-top:1px solid rgba(255,184,0,.1)"><span class="bm-avatar" style="opacity:.25;font-size:12px">?</span><span class="bm-name" style="color:var(--tx3);font-size:9px">À déterminer</span><span class="bm-score" style="color:var(--tx3)">–</span></div>
+          </div>
+          <div class="legend-row">
+            <span style="color:var(--rd);font-weight:600">■</span> Score manuel
+            <span style="color:var(--g);font-weight:600">■</span> Vainqueur
+            <div class="pill pg" style="font-size:7px;margin-left:auto">● Live WebSocket</div>
+          </div>
+        </div>
+      </div>
+      <div class="slabel"><div class="snum">12</div>Bracket</div>
+    </div>
+
+    <!-- POULES -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="htitle">Phase de poules</div>
+            <div style="display:flex;gap:4px;margin-top:3px"><div class="pill pg">● Live</div><div class="pill pb">J3 / J6</div></div>
+          </div>
+          <div class="group-tabs">
+            <div class="gtab on">Groupe A</div>
+            <div class="gtab off">Groupe B</div>
+            <div class="gtab off">Groupe C</div>
+            <div class="gtab off">Groupe D</div>
+          </div>
+          <div class="poule-table">
+            <div class="pt-head">
+              <span>Équipe</span><span style="text-align:center">J</span><span style="text-align:center">V</span><span style="text-align:center">D</span><span style="text-align:center">DB</span><span style="text-align:center">Pts</span>
+            </div>
+            <div class="pt-row q">
+              <div class="pt-team"><span class="pt-pos gold">1</span><span class="pt-avatar">🦅</span><span class="pt-name q">RolandDLS26</span></div>
+              <div class="pt-num">3</div><div class="pt-num">2</div><div class="pt-num">0</div>
+              <div class="pt-num" style="color:var(--g)">+5</div><div class="pt-pts top">7</div>
+            </div>
+            <div class="pt-row q">
+              <div class="pt-team"><span class="pt-pos sil">2</span><span class="pt-avatar">🦁</span><span class="pt-name q">AxelFC</span></div>
+              <div class="pt-num">3</div><div class="pt-num">2</div><div class="pt-num">1</div>
+              <div class="pt-num" style="color:var(--g)">+2</div><div class="pt-pts top">6</div>
+            </div>
+            <div class="pt-row">
+              <div class="pt-team"><span class="pt-pos">3</span><span class="pt-avatar">🔥</span><span class="pt-name">MasterDribble</span></div>
+              <div class="pt-num">3</div><div class="pt-num">1</div><div class="pt-num">2</div>
+              <div class="pt-num" style="color:var(--rd)">-3</div><div class="pt-pts">3</div>
+            </div>
+            <div class="pt-row">
+              <div class="pt-team"><span class="pt-pos">4</span><span class="pt-avatar">⚡</span><span class="pt-name">StrikerKofi</span></div>
+              <div class="pt-num">3</div><div class="pt-num">0</div><div class="pt-num">3</div>
+              <div class="pt-num" style="color:var(--rd)">-4</div><div class="pt-pts">0</div>
+            </div>
+          </div>
+          <div style="margin:5px 11px;font-size:7.5px;color:var(--tx3);display:flex;align-items:center;gap:5px">
+            <div style="width:8px;height:8px;border-radius:2px;background:rgba(0,214,143,.25);flex-shrink:0"></div>
+            Top 2 qualifiés pour la phase suivante
+          </div>
+          <div class="sep"></div>
+          <div style="padding:0 11px 0">
+            <div style="font-size:8px;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Résultats récents — Groupe A</div>
+            <div class="mcard">
+              <div class="mc-teams">
+                <div class="mc-row"><span style="font-size:10px">🦅</span><span class="mc-name">RolandDLS26</span><span class="mc-score win">3</span></div>
+                <div class="mc-vs">vs</div>
+                <div class="mc-row"><span style="font-size:10px">⚡</span><span class="mc-name">StrikerKofi</span><span class="mc-score los">1</span></div>
+              </div>
+              <div class="mc-badge"><div class="pill pg" style="font-size:7px">Validé</div><div class="mc-time">14h32</div></div>
+            </div>
+            <div class="mcard man">
+              <div class="mc-teams">
+                <div class="mc-row"><span style="font-size:10px">🦁</span><span class="mc-name">AxelFC</span><span class="mc-score win">2</span></div>
+                <div class="mc-vs">vs</div>
+                <div class="mc-row"><span style="font-size:10px">🔥</span><span class="mc-name">MasterDribble</span><span class="mc-score man">0</span></div>
+              </div>
+              <div class="mc-badge"><div class="pill prd" style="font-size:7px">Manuel</div><div class="mc-time">11h15</div></div>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+        </div>
+      </div>
+      <div class="slabel"><div class="snum">13</div>Poules</div>
+    </div>
+
+    <!-- CLASSEMENT -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="htitle">Classement</div>
+            <div style="display:flex;gap:4px;margin-top:3px"><div class="pill pg">Championnat</div><div class="pill pb">J4 / J14</div></div>
+          </div>
+          <div style="padding:0 11px;margin-top:8px">
+            <div class="cl-row">
+              <div class="cl-pos gold">1</div><span style="font-size:14px">🦅</span>
+              <div class="cl-info">
+                <div class="cl-name">RolandDLS26</div>
+                <div class="cl-form"><div class="fb fb-v">V</div><div class="fb fb-v">V</div><div class="fb fb-n">N</div><div class="fb fb-v">V</div><div class="fb fb-v">V</div></div>
+              </div>
+              <div style="text-align:right"><div class="cl-pts lead">10</div><div class="cl-diff pos">+8 buts</div></div>
+            </div>
+            <div class="cl-row">
+              <div class="cl-pos sil">2</div><span style="font-size:14px">🦁</span>
+              <div class="cl-info">
+                <div class="cl-name">AxelFC</div>
+                <div class="cl-form"><div class="fb fb-v">V</div><div class="fb fb-v">V</div><div class="fb fb-v">V</div><div class="fb fb-d">D</div><div class="fb fb-v">V</div></div>
+              </div>
+              <div style="text-align:right"><div class="cl-pts">9</div><div class="cl-diff pos">+5 buts</div></div>
+            </div>
+            <div class="cl-row">
+              <div class="cl-pos bron">3</div><span style="font-size:14px">💎</span>
+              <div class="cl-info">
+                <div class="cl-name">DiamondStriker</div>
+                <div class="cl-form"><div class="fb fb-v">V</div><div class="fb fb-n">N</div><div class="fb fb-v">V</div><div class="fb fb-d">D</div><div class="fb fb-n">N</div></div>
+              </div>
+              <div style="text-align:right"><div class="cl-pts">7</div><div class="cl-diff pos">+2 buts</div></div>
+            </div>
+            <div class="cl-row">
+              <div class="cl-pos">4</div><span style="font-size:14px">🔥</span>
+              <div class="cl-info">
+                <div class="cl-name">MasterDribble</div>
+                <div class="cl-form"><div class="fb fb-v">V</div><div class="fb fb-d">D</div><div class="fb fb-d">D</div><div class="fb fb-v">V</div><div class="fb fb-d">D</div></div>
+              </div>
+              <div style="text-align:right"><div class="cl-pts">6</div><div class="cl-diff">-1 but</div></div>
+            </div>
+            <div class="cl-row">
+              <div class="cl-pos">5</div><span style="font-size:14px">⚡</span>
+              <div class="cl-info">
+                <div class="cl-name">StrikerKofi</div>
+                <div class="cl-form"><div class="fb fb-d">D</div><div class="fb fb-v">V</div><div class="fb fb-d">D</div><div class="fb fb-n">N</div><div class="fb fb-d">D</div></div>
+              </div>
+              <div style="text-align:right"><div class="cl-pts">4</div><div class="cl-diff" style="color:var(--rd)">-3 buts</div></div>
+            </div>
+            <div class="cl-row">
+              <div class="cl-pos">6</div><span style="font-size:14px">🐺</span>
+              <div class="cl-info">
+                <div class="cl-name">WolfFC</div>
+                <div class="cl-form"><div class="fb fb-d">D</div><div class="fb fb-d">D</div><div class="fb fb-n">N</div><div class="fb fb-d">D</div><div class="fb fb-d">D</div></div>
+              </div>
+              <div style="text-align:right"><div class="cl-pts">1</div><div class="cl-diff" style="color:var(--rd)">-11 buts</div></div>
+            </div>
+          </div>
+          <div style="margin:6px 11px;font-size:7.5px;color:var(--tx3);display:flex;gap:10px">
+            <span>Pts = points</span><span>DB = diff. buts</span>
+            <span style="margin-left:auto"><span style="color:var(--g)">V</span> <span style="color:var(--tx3)">N</span> <span style="color:var(--rd)">D</span> = 5 derniers</span>
+          </div>
+        </div>
+      </div>
+      <div class="slabel"><div class="snum">14</div>Classement</div>
+    </div>
+
+    <!-- STATS -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="htitle">Statistiques</div>
+            <div class="pill pgld" style="margin-top:3px">Ligue des Champions IAI</div>
+          </div>
+          <div class="motm-card">
+            <div style="font-size:22px">★</div>
+            <div style="flex:1">
+              <div style="font-size:7px;color:var(--gld);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px">Homme du match</div>
+              <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--tx)">RolandDLS26</div>
+              <div style="font-size:8px;color:var(--tx2);margin-top:1px">FC Lomé Eagles · QDF 1</div>
+            </div>
+            <div><div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gld)">3</div><div style="font-size:7px;color:var(--tx3);text-align:right">fois</div></div>
+          </div>
+
+          <div style="padding:8px 11px 5px;font-size:8px;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase">Top buteurs</div>
+          <div style="padding:0 11px">
+            <div class="scorer-card">
+              <div class="sc-rank gold">1</div><div class="sc-avatar">🦅</div>
+              <div class="sc-info"><div class="sc-name">RolandDLS26</div><div class="sc-team">FC Lomé Eagles</div></div>
+              <div style="text-align:right"><div class="sc-count">11</div><div class="sc-label">buts</div></div>
+            </div>
+            <div class="scorer-card">
+              <div class="sc-rank sil">2</div><div class="sc-avatar">🦁</div>
+              <div class="sc-info"><div class="sc-name">AxelFC</div><div class="sc-team">Lions Cotonou</div></div>
+              <div style="text-align:right"><div class="sc-count" style="color:var(--tx2)">8</div><div class="sc-label">buts</div></div>
+            </div>
+            <div class="scorer-card">
+              <div class="sc-rank bron">3</div><div class="sc-avatar">💎</div>
+              <div class="sc-info"><div class="sc-name">DiamondStriker</div><div class="sc-team">Crystal United</div></div>
+              <div style="text-align:right"><div class="sc-count" style="color:var(--tx2)">6</div><div class="sc-label">buts</div></div>
+            </div>
+          </div>
+
+          <div style="padding:6px 11px 5px;font-size:8px;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase">Top passeurs décisifs</div>
+          <div style="padding:0 11px">
+            <div class="scorer-card">
+              <div class="sc-rank gold">1</div><div class="sc-avatar">🦁</div>
+              <div class="sc-info"><div class="sc-name">AxelFC</div><div class="sc-team">Lions Cotonou</div></div>
+              <div style="text-align:right"><div class="sc-count" style="color:var(--pur)">7</div><div class="sc-label">passes D</div></div>
+            </div>
+            <div class="scorer-card">
+              <div class="sc-rank sil">2</div><div class="sc-avatar">🦅</div>
+              <div class="sc-info"><div class="sc-name">RolandDLS26</div><div class="sc-team">FC Lomé Eagles</div></div>
+              <div style="text-align:right"><div class="sc-count" style="color:var(--pur)">5</div><div class="sc-label">passes D</div></div>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+        </div>
+      </div>
+      <div class="slabel"><div class="snum">15</div>Stats</div>
+    </div>
+
+  </div>
+</div>
+<script>
+let cur=0;
+function goTo(i){
+  cur=i;
+  document.getElementById('screens').style.transform=`translateX(-${i*100}%)`;
+  document.querySelectorAll('.nav-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+}
+document.querySelectorAll('.bt').forEach(b=>{
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.bt').forEach(x=>{x.classList.remove('on');x.classList.add('off')});
+    this.classList.add('on');this.classList.remove('off');
+  });
+});
+document.querySelectorAll('.gtab').forEach(g=>{
+  g.addEventListener('click',function(){
+    document.querySelectorAll('.gtab').forEach(x=>{x.classList.remove('on');x.classList.add('off')});
+    this.classList.add('on');this.classList.remove('off');
+  });
+});
+</script>

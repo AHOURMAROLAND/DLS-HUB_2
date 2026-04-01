@@ -1,0 +1,310 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#00D68F;--gg:rgba(0,214,143,0.15);
+  --nv2:#111827;--tx:#F0F4FF;--tx2:#8B9BC8;--tx3:#4A5880;
+  --rd:#FF4F5E;--gld:#FFB800;--cd:#161E30;--pur:#8A63FF;
+  font-family:'DM Sans',sans-serif;
+}
+body{background:#0d1219;overflow:hidden}
+.app{width:100%;height:540px;overflow:hidden}
+.nav-tabs{display:flex;justify-content:center;gap:6px;padding:11px 8px 8px}
+.nav-tab{padding:5px 14px;border-radius:99px;font-size:11px;font-weight:500;cursor:pointer;transition:all .2s;border:1px solid transparent;white-space:nowrap}
+.nav-tab.active{background:var(--g);color:#0A0F1E}
+.nav-tab:not(.active){background:rgba(255,255,255,.04);color:var(--tx2);border-color:rgba(255,255,255,.08)}
+.screens{display:flex;height:480px;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.screen{min-width:100%;height:100%;display:flex;justify-content:center;align-items:flex-start;padding:5px 10px;gap:10px}
+.phone{width:224px;height:452px;background:var(--nv2);border-radius:28px;border:1.5px solid rgba(255,255,255,.1);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.7);flex-shrink:0}
+.notch{width:68px;height:6px;background:rgba(255,255,255,.12);border-radius:99px;margin:9px auto 0}
+.pc{height:calc(100% - 25px);overflow-y:auto;overflow-x:hidden}
+.pc::-webkit-scrollbar{width:0}
+.slabel{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--tx3);writing-mode:vertical-rl;letter-spacing:.08em;text-transform:uppercase;opacity:.5;display:flex;align-items:center;gap:5px;padding:4px 0;align-self:center}
+.snum{width:19px;height:19px;border-radius:50%;background:var(--gg);border:1px solid var(--g);color:var(--g);font-size:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;writing-mode:horizontal-tb;flex-shrink:0}
+.hd{padding:12px 11px 0}
+.htitle{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--tx)}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:99px;font-size:7.5px;font-weight:600;font-family:'Syne',sans-serif}
+.pg{background:rgba(0,214,143,.14);color:var(--g);border:1px solid rgba(0,214,143,.25)}
+.pgld{background:rgba(255,184,0,.12);color:var(--gld);border:1px solid rgba(255,184,0,.2)}
+.prd{background:rgba(255,79,94,.12);color:var(--rd);border:1px solid rgba(255,79,94,.2)}
+.pb{background:rgba(55,138,221,.12);color:#378ADD;border:1px solid rgba(55,138,221,.2)}
+.sep{height:1px;background:rgba(255,255,255,.05);margin:8px 11px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CALENDRIER */
+.mcard{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:var(--cd);border:1px solid rgba(255,255,255,.07);margin-bottom:5px}
+.mcard.live{border-color:rgba(0,214,143,.3);background:rgba(0,214,143,.04)}
+.mcard.man{border-color:rgba(255,79,94,.2)}
+.mc-teams{flex:1}
+.mc-row{display:flex;align-items:center;gap:5px;padding:2px 0}
+.mc-name{font-size:9px;font-weight:600;color:var(--tx);font-family:'Syne',sans-serif;flex:1}
+.mc-score{font-size:11px;font-weight:800;font-family:'Syne',sans-serif}
+.mc-score.win{color:var(--g)}.mc-score.los{color:var(--tx3)}.mc-score.man{color:var(--rd)}
+.mc-vs{font-size:7px;color:var(--tx3);padding:1px 0}
+.mc-badge{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.mc-time{font-size:7px;color:var(--tx3)}
+.live-badge{padding:2px 6px;border-radius:99px;background:rgba(0,214,143,.15);border:1px solid rgba(0,214,143,.25);font-size:7px;color:var(--g);font-weight:700;display:flex;align-items:center;gap:3px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--g);animation:pulse 1.5s infinite}
+.match-day{font-size:8px;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase;margin:8px 0 5px;font-family:'Syne',sans-serif}
+
+/* PROFIL */
+.profile-hero{margin:10px 11px 0;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(0,214,143,.1),rgba(0,214,143,.03));border:1px solid rgba(0,214,143,.2);text-align:center}
+.sg4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:6px 11px 0}
+.sg4-card{padding:8px 4px;border-radius:9px;background:var(--cd);border:1px solid rgba(255,255,255,.07);text-align:center}
+.sg4-val{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--tx)}
+.sg4-lbl{font-size:7px;color:var(--tx3);margin-top:1px}
+.hist-item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;background:var(--cd);border:1px solid rgba(255,255,255,.06);margin-bottom:5px}
+.hi-res{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;font-family:'Syne',sans-serif;flex-shrink:0}
+.hi-v{background:rgba(0,214,143,.15);color:var(--g)}.hi-d{background:rgba(255,79,94,.12);color:var(--rd)}.hi-n{background:rgba(255,255,255,.07);color:var(--tx3)}
+.hi-vs{font-size:8px;color:var(--tx2);flex:1}
+.hi-vs b{color:var(--tx);font-weight:600;display:block}
+.hi-score{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--tx)}
+
+/* TERMINÉ */
+.podium-top{padding:16px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,184,0,.12),rgba(255,184,0,.04));border:1px solid rgba(255,184,0,.3);text-align:center;margin-bottom:7px}
+.pod-score{margin-top:8px;padding:6px 12px;border-radius:99px;background:rgba(255,184,0,.15);border:1px solid rgba(255,184,0,.25);font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--gld);display:inline-block}
+.pod-rest{display:flex;gap:6px}
+.pod-card{flex:1;padding:10px 8px;border-radius:10px;background:var(--cd);border:1px solid rgba(255,255,255,.08);text-align:center}
+.final-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 11px 0}
+.fs-card{padding:9px;border-radius:9px;background:var(--cd);border:1px solid rgba(255,255,255,.07)}
+.fs-val{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--tx)}
+.fs-lbl{font-size:7px;color:var(--tx3);margin-top:1px}
+.share-btn{margin:8px 11px 0;padding:10px;border-radius:10px;border:none;background:var(--g);color:#0A0F1E;font-size:11px;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer;width:calc(100% - 22px);display:block}
+
+/* SYSTÈME -->
+.sys-phone{width:185px;height:400px;background:var(--nv2);border-radius:24px;border:1.5px solid rgba(255,255,255,.1);overflow:hidden;flex-shrink:0;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.sys-notch{width:60px;height:5px;background:rgba(255,255,255,.12);border-radius:99px;margin:8px auto 0}
+.sys-center{height:calc(100% - 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px;text-align:center}
+.sys-icon{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+.sys-rd{background:rgba(255,79,94,.12);border:1px solid rgba(255,79,94,.25)}
+.sys-gld{background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.25)}
+.sys-b{background:rgba(55,138,221,.12);border:1px solid rgba(55,138,221,.2)}
+.sys-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--tx);margin-bottom:5px}
+.sys-sub{font-size:8px;color:var(--tx2);line-height:1.6;margin-bottom:10px}
+.sys-code{padding:6px 12px;border-radius:7px;background:var(--cd);border:1px solid rgba(255,255,255,.08);font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--tx3);letter-spacing:.1em;margin-bottom:10px}
+.sys-btn-p{padding:9px 16px;border-radius:9px;border:none;background:var(--g);color:#0A0F1E;font-size:10px;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer;width:100%}
+.sys-btn-o{padding:8px 16px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--tx);font-size:10px;cursor:pointer;width:100%;margin-top:5px}
+.reinscrit{width:100%;padding:8px 10px;border-radius:8px;background:rgba(0,214,143,.06);border:1px solid rgba(0,214,143,.15);font-size:8px;color:var(--tx2);text-align:left;line-height:1.5;margin-bottom:10px}
+.reinscrit span{color:var(--g);font-weight:600}
+.spin-wrap{position:relative;width:38px;height:38px;margin-bottom:10px;flex-shrink:0}
+.spin{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.08);border-top-color:var(--g);animation:spin 1.5s linear infinite}
+.spin2{position:absolute;inset:6px;border-radius:50%;border:2px solid transparent;border-top-color:rgba(0,214,143,.35);animation:spin 1s linear infinite reverse}
+</style>
+
+<div class="app">
+  <div class="nav-tabs" id="navTabs">
+    <div class="nav-tab active" onclick="goTo(0)">⑯ Calendrier matchs</div>
+    <div class="nav-tab" onclick="goTo(1)">⑰ Profil joueur</div>
+    <div class="nav-tab" onclick="goTo(2)">⑱ Tournoi terminé</div>
+    <div class="nav-tab" onclick="goTo(3)">⑲ États système</div>
+  </div>
+  <div class="screens" id="screens">
+
+    <!-- CALENDRIER -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="htitle">Calendrier des matchs</div>
+            <div style="display:flex;gap:4px;margin-top:3px"><div class="pill pg">● 1 live</div><div class="pill pb">6 matchs au total</div></div>
+          </div>
+          <div style="padding:0 11px;margin-top:8px">
+            <div class="match-day">Aujourd'hui</div>
+            <div class="mcard live">
+              <div class="mc-teams">
+                <div class="mc-row"><span style="font-size:10px">🦅</span><span class="mc-name">RolandDLS26</span><span class="mc-score win">3</span></div>
+                <div class="mc-vs">en cours · 90min</div>
+                <div class="mc-row"><span style="font-size:10px">⚡</span><span class="mc-name">StrikerKofi</span><span class="mc-score los">1</span></div>
+              </div>
+              <div class="mc-badge">
+                <div class="live-badge"><div class="live-dot"></div>Live</div>
+                <div class="mc-time">14h32</div>
+              </div>
+            </div>
+            <div class="mcard">
+              <div class="mc-teams">
+                <div class="mc-row"><span style="font-size:10px">💎</span><span class="mc-name">DiamondStriker</span><span class="mc-score" style="color:var(--tx3)">–</span></div>
+                <div class="mc-vs">à jouer · QDF 3</div>
+                <div class="mc-row"><span style="font-size:10px">🐺</span><span class="mc-name">WolfFC</span><span class="mc-score" style="color:var(--tx3)">–</span></div>
+              </div>
+              <div class="mc-badge"><div class="pill pb" style="font-size:7px">En attente</div></div>
+            </div>
+            <div class="match-day">Hier</div>
+            <div class="mcard">
+              <div class="mc-teams">
+                <div class="mc-row"><span style="font-size:10px">🦁</span><span class="mc-name">AxelFC</span><span class="mc-score win">2</span></div>
+                <div class="mc-vs">résultat final · QDF 2</div>
+                <div class="mc-row"><span style="font-size:10px">🔥</span><span class="mc-name">MasterDribble</span><span class="mc-score los">0</span></div>
+              </div>
+              <div class="mc-badge"><div class="pill pg" style="font-size:7px">Validé</div><div class="mc-time">11h15</div></div>
+            </div>
+            <div class="mcard man">
+              <div class="mc-teams">
+                <div class="mc-row"><span style="font-size:10px">🦊</span><span class="mc-name">FoxStriker</span><span class="mc-score win">4</span></div>
+                <div class="mc-vs">score forcé manuellement</div>
+                <div class="mc-row"><span style="font-size:10px">🐉</span><span class="mc-name">DragonGK</span><span class="mc-score man">1</span></div>
+              </div>
+              <div class="mc-badge"><div class="pill prd" style="font-size:7px">Manuel</div><div class="mc-time">09h00</div></div>
+            </div>
+          </div>
+          <div style="margin:6px 11px;font-size:7.5px;color:var(--tx3);display:flex;align-items:center;gap:6px">
+            <span style="color:var(--rd);font-weight:600">■</span> Score modifié manuellement — visible par tous
+          </div>
+        </div>
+      </div>
+      <div class="slabel"><div class="snum">16</div>Calendrier</div>
+    </div>
+
+    <!-- PROFIL JOUEUR -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd" style="padding-bottom:0">
+            <div style="font-size:8px;color:var(--tx3);margin-bottom:5px;display:flex;align-items:center;gap:3px"><span>←</span> Bracket</div>
+          </div>
+          <div class="profile-hero">
+            <div style="font-size:36px;margin-bottom:6px">🦅</div>
+            <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--tx)">RolandDLS26</div>
+            <div style="font-size:10px;color:var(--tx2);margin-top:2px">FC Lomé Eagles</div>
+            <div style="display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:99px;background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.2);font-size:8px;color:var(--gld);font-weight:700;font-family:'Syne',sans-serif">★ ÉLITE DIVISION I</div>
+          </div>
+          <div class="sg4">
+            <div class="sg4-card"><div class="sg4-val">4</div><div class="sg4-lbl">Joués</div></div>
+            <div class="sg4-card"><div class="sg4-val" style="color:var(--g)">3</div><div class="sg4-lbl">Victoires</div></div>
+            <div class="sg4-card"><div class="sg4-val" style="color:var(--rd)">0</div><div class="sg4-lbl">Défaites</div></div>
+            <div class="sg4-card"><div class="sg4-val" style="color:var(--gld)">11</div><div class="sg4-lbl">Buts</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 11px 0">
+            <div class="sg4-card"><div class="sg4-val" style="color:var(--pur)">5</div><div class="sg4-lbl">Passes D.</div></div>
+            <div class="sg4-card"><div class="sg4-val" style="color:var(--gld)">3</div><div class="sg4-lbl">MOTM</div></div>
+          </div>
+          <div style="padding:0 11px;margin-top:8px">
+            <div style="font-size:8px;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Historique dans ce tournoi</div>
+            <div class="hist-item">
+              <div class="hi-res hi-v">V</div>
+              <div class="hi-vs"><b>vs StrikerKofi</b>QDF 1 · Aujourd'hui</div>
+              <div class="hi-score">3–1</div>
+            </div>
+            <div class="hist-item">
+              <div class="hi-res hi-v">V</div>
+              <div class="hi-vs"><b>vs WolfFC</b>Journée 3 · Hier</div>
+              <div class="hi-score">2–0</div>
+            </div>
+            <div class="hist-item">
+              <div class="hi-res hi-n">N</div>
+              <div class="hi-vs"><b>vs DiamondStriker</b>Journée 2</div>
+              <div class="hi-score" style="color:var(--tx2)">1–1</div>
+            </div>
+            <div class="hist-item">
+              <div class="hi-res hi-v">V</div>
+              <div class="hi-vs"><b>vs FoxStriker</b>Journée 1</div>
+              <div class="hi-score" style="color:var(--rd)">5–2 ✎</div>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+        </div>
+      </div>
+      <div class="slabel"><div class="snum">17</div>Profil</div>
+    </div>
+
+    <!-- TOURNOI TERMINÉ -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="htitle">Tournoi terminé</div>
+            <div class="pill pg" style="margin-top:3px">Ligue des Champions IAI</div>
+          </div>
+          <div style="margin:10px 11px 0">
+            <div class="podium-top">
+              <div style="font-size:24px;margin-bottom:4px">👑</div>
+              <div style="font-size:7px;color:var(--gld);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Champion</div>
+              <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--tx)">RolandDLS26</div>
+              <div style="font-size:9px;color:var(--tx2);margin-top:2px">FC Lomé Eagles · Élite Div. I</div>
+              <div class="pod-score">4 – 1</div>
+            </div>
+            <div class="pod-rest">
+              <div class="pod-card">
+                <div style="font-size:18px;margin-bottom:4px">🥈</div>
+                <div style="font-size:9px;font-weight:700;color:var(--tx);font-family:'Syne',sans-serif">AxelFC</div>
+                <div style="font-size:7px;color:var(--tx3);margin-top:1px">Lions Cotonou</div>
+              </div>
+              <div class="pod-card">
+                <div style="font-size:18px;margin-bottom:4px">🥉</div>
+                <div style="font-size:9px;font-weight:700;color:var(--tx);font-family:'Syne',sans-serif">DiamondStriker</div>
+                <div style="font-size:7px;color:var(--tx3);margin-top:1px">Crystal United</div>
+              </div>
+            </div>
+          </div>
+          <div class="final-stats">
+            <div class="fs-card"><div class="fs-val">24</div><div class="fs-lbl">Matchs joués</div></div>
+            <div class="fs-card"><div class="fs-val">87</div><div class="fs-lbl">Buts marqués</div></div>
+            <div class="fs-card"><div class="fs-val" style="color:var(--gld);font-size:11px">RolandDLS26</div><div class="fs-lbl">Top buteur · 11 buts</div></div>
+            <div class="fs-card"><div class="fs-val" style="color:var(--pur);font-size:11px">AxelFC</div><div class="fs-lbl">Top passeur · 7 PD</div></div>
+          </div>
+          <button class="share-btn">Partager le palmarès ↗</button>
+          <div style="margin:5px 11px 12px;text-align:center;font-size:8px;color:var(--tx3)">Vue publique · lecture seule pour tous</div>
+        </div>
+      </div>
+      <div class="slabel"><div class="snum">18</div>Terminé</div>
+    </div>
+
+    <!-- ÉTATS SYSTÈME -->
+    <div class="screen" style="justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap">
+      <!-- 404 -->
+      <div class="sys-phone">
+        <div class="sys-notch"></div>
+        <div class="sys-center">
+          <div class="sys-icon sys-rd">🔗</div>
+          <div class="sys-title">Lien invalide</div>
+          <div class="sys-sub">Ce tournoi n'existe pas ou le lien a expiré.</div>
+          <div class="sys-code">ERREUR 404</div>
+          <button class="sys-btn-p">← Retour à l'accueil</button>
+          <button class="sys-btn-o">Entrer un autre code</button>
+        </div>
+      </div>
+      <!-- SESSION EXPIRÉE -->
+      <div class="sys-phone">
+        <div class="sys-notch"></div>
+        <div class="sys-center">
+          <div class="sys-icon sys-gld">⏱</div>
+          <div class="sys-title">Session expirée</div>
+          <div class="sys-sub">Cookie expiré après 1 mois. Réinscris-toi en quelques secondes.</div>
+          <div class="reinscrit"><span>Déjà inscrit ?</span><br>Entre ton idx DLS pour retrouver ton profil dans ce tournoi instantanément.</div>
+          <button class="sys-btn-p">Me réinscrire →</button>
+        </div>
+      </div>
+      <!-- CHARGEMENT WEBSOCKET -->
+      <div class="sys-phone">
+        <div class="sys-notch"></div>
+        <div class="sys-center">
+          <div class="spin-wrap">
+            <div class="spin"></div>
+            <div class="spin2"></div>
+          </div>
+          <div class="sys-title">Synchronisation</div>
+          <div class="sys-sub">Connexion WebSocket<br>en cours…</div>
+          <div style="width:100%;height:4px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin-bottom:10px">
+            <div style="width:70%;height:100%;background:var(--g);border-radius:99px;animation:progress 2s ease-in-out infinite alternate"></div>
+          </div>
+          <div style="font-size:8px;color:var(--tx3)">Mise à jour live automatique</div>
+        </div>
+      </div>
+      <style>@keyframes progress{from{width:20%}to{width:85%}}</style>
+    </div>
+
+  </div>
+</div>
+<script>
+let cur=0;
+function goTo(i){
+  cur=i;
+  document.getElementById('screens').style.transform=`translateX(-${i*100}%)`;
+  document.querySelectorAll('.nav-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+}
+</script>

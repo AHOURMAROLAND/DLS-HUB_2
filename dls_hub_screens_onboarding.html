@@ -1,0 +1,688 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#00D68F;--green-dim:#00A36D;--green-glow:rgba(0,214,143,0.18);
+  --navy:#0A0F1E;--navy2:#111827;--navy3:#1A2235;--navy4:#222D42;
+  --text:#F0F4FF;--text2:#8B9BC8;--text3:#4A5880;
+  --red:#FF4F5E;--gold:#FFB800;--card:#161E30;
+  --radius:16px;--radius-sm:10px;
+  font-family:'DM Sans',sans-serif;
+}
+
+body{background:#0d1219;overflow:hidden}
+
+.app{width:100%;height:520px;position:relative;overflow:hidden}
+
+/* Navigation dots + tabs */
+.nav-tabs{display:flex;justify-content:center;gap:6px;padding:14px 0 10px;position:relative;z-index:10}
+.nav-tab{
+  padding:5px 13px;border-radius:99px;font-size:11px;font-weight:500;
+  cursor:pointer;transition:all .2s;border:1px solid transparent;
+  font-family:'DM Sans',sans-serif;letter-spacing:.02em;white-space:nowrap;
+}
+.nav-tab.active{background:var(--green);color:#0A0F1E;border-color:var(--green)}
+.nav-tab:not(.active){background:rgba(255,255,255,.04);color:var(--text2);border-color:rgba(255,255,255,.08)}
+.nav-tab:not(.active):hover{border-color:rgba(0,214,143,.3);color:var(--green)}
+
+/* Screen wrapper */
+.screens{display:flex;height:460px;transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform}
+.screen{min-width:100%;height:100%;display:flex;justify-content:center;align-items:flex-start;padding:8px 12px;overflow-y:auto}
+
+/* Phone frame */
+.phone{
+  width:220px;height:430px;background:var(--navy2);border-radius:28px;
+  border:1.5px solid rgba(255,255,255,.1);overflow:hidden;position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);
+  flex-shrink:0;
+}
+.phone-notch{
+  width:72px;height:6px;background:rgba(255,255,255,.12);border-radius:99px;
+  margin:10px auto 0;position:relative;z-index:2;
+}
+.phone-content{height:calc(100% - 26px);overflow:hidden;position:relative}
+
+/* Screen label */
+.screen-label{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  color:var(--text2);writing-mode:vertical-rl;text-orientation:mixed;
+  letter-spacing:.1em;text-transform:uppercase;opacity:.5;
+  display:flex;align-items:center;gap:8px;padding:8px 0;align-self:center;
+  margin-left:8px;
+}
+.screen-num{
+  width:22px;height:22px;border-radius:50%;background:var(--green-glow);
+  border:1px solid var(--green);color:var(--green);font-size:10px;
+  display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;
+  writing-mode:horizontal-tb;
+}
+
+/* ===== SCREEN 1: LANDING ===== */
+.s1-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#0A0F1E 0%,#0d1a2e 60%,#081910 100%);
+}
+.s1-orb{
+  position:absolute;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,214,143,.25) 0%,transparent 70%);
+  top:-30px;right:-30px;
+}
+.s1-logo-wrap{padding:28px 16px 0;text-align:center;position:relative;z-index:2}
+.s1-logo{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text);
+  letter-spacing:-.02em;line-height:1;
+}
+.s1-logo span{color:var(--green)}
+.s1-tagline{font-size:10px;color:var(--text3);letter-spacing:.15em;text-transform:uppercase;margin-top:4px}
+.s1-badge{
+  display:inline-flex;align-items:center;gap:5px;margin-top:12px;
+  padding:4px 10px;border-radius:99px;background:rgba(0,214,143,.1);
+  border:1px solid rgba(0,214,143,.25);font-size:9px;color:var(--green);
+}
+.s1-badge::before{content:'●';font-size:6px}
+.s1-hero{
+  margin:14px 10px 0;padding:14px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(0,214,143,.12),rgba(0,214,143,.04));
+  border:1px solid rgba(0,214,143,.2);position:relative;z-index:2;
+}
+.s1-hero-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);line-height:1.3}
+.s1-hero-sub{font-size:9px;color:var(--text2);margin-top:4px;line-height:1.5}
+.s1-btns{padding:14px 10px 0;display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
+.btn-primary{
+  width:100%;padding:10px;border-radius:10px;border:none;
+  background:var(--green);color:#0A0F1E;font-size:12px;font-weight:700;
+  font-family:'Syne',sans-serif;cursor:pointer;letter-spacing:.02em;
+}
+.btn-outline{
+  width:100%;padding:10px;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  color:var(--text);font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;
+}
+.s1-join-row{
+  margin:10px 10px 0;padding:10px 12px;border-radius:10px;
+  background:var(--card);border:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;gap:8px;position:relative;z-index:2;
+}
+.s1-join-icon{font-size:16px}
+.s1-join-text{font-size:9px;color:var(--text2);line-height:1.4}
+.s1-join-text b{color:var(--text);display:block;font-size:10px;margin-bottom:1px}
+.s1-join-btn{
+  margin-left:auto;padding:5px 9px;border-radius:7px;background:rgba(0,214,143,.15);
+  border:1px solid rgba(0,214,143,.3);color:var(--green);font-size:9px;font-weight:600;white-space:nowrap;cursor:pointer;
+}
+
+/* ===== SCREEN 2: CREATE TOURNAMENT ===== */
+.s2-head{padding:16px 12px 0;position:relative;z-index:2}
+.s2-back{font-size:9px;color:var(--text3);display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.s2-back::before{content:'←'}
+.s2-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text)}
+.s2-step{
+  display:flex;align-items:center;gap:0;margin:10px 12px 0;
+  border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.07);
+}
+.s2-step-item{
+  flex:1;padding:5px 0;text-align:center;font-size:8px;font-weight:600;
+  font-family:'Syne',sans-serif;letter-spacing:.05em;
+}
+.s2-step-item.done{background:rgba(0,214,143,.2);color:var(--green)}
+.s2-step-item.active{background:var(--green);color:#0A0F1E}
+.s2-step-item.todo{background:rgba(255,255,255,.03);color:var(--text3)}
+.form-group{margin:10px 12px 0}
+.form-label{font-size:9px;color:var(--text3);margin-bottom:4px;display:block;letter-spacing:.05em;text-transform:uppercase}
+.form-input{
+  width:100%;padding:8px 10px;border-radius:8px;background:var(--card);
+  border:1px solid rgba(255,255,255,.1);color:var(--text);font-size:11px;
+  font-family:'DM Sans',sans-serif;outline:none;
+}
+.form-input.focused{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,214,143,.1)}
+.form-row{display:flex;gap:8px}
+.form-row .form-group{margin:10px 0 0;flex:1}
+.type-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 12px 0}
+.type-card{
+  padding:8px 4px;border-radius:8px;text-align:center;cursor:pointer;
+  border:1px solid rgba(255,255,255,.07);background:var(--card);
+}
+.type-card.sel{border-color:var(--green);background:rgba(0,214,143,.1)}
+.type-icon{font-size:14px;display:block;margin-bottom:3px}
+.type-name{font-size:8px;font-weight:600;color:var(--text2);font-family:'Syne',sans-serif}
+.type-card.sel .type-name{color:var(--green)}
+.logo-upload{
+  margin:10px 12px 0;padding:12px;border-radius:10px;
+  border:1px dashed rgba(255,255,255,.15);background:rgba(255,255,255,.02);
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+}
+.logo-placeholder{
+  width:36px;height:36px;border-radius:8px;background:rgba(0,214,143,.1);
+  border:1px solid rgba(0,214,143,.2);display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.logo-text{font-size:9px;color:var(--text2);line-height:1.5}
+.logo-text span{color:var(--green);display:block;font-size:10px;font-weight:600}
+.btn-wrap{padding:10px 12px 0}
+
+/* ===== SCREEN 3: JOIN ===== */
+.s3-hero{
+  margin:20px 12px 0;padding:18px 14px;border-radius:16px;
+  background:linear-gradient(135deg,var(--navy3),var(--navy4));
+  border:1px solid rgba(255,255,255,.08);text-align:center;
+}
+.s3-icon{font-size:28px;margin-bottom:8px}
+.s3-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px}
+.s3-sub{font-size:9px;color:var(--text2);line-height:1.5}
+.slug-input-wrap{margin:14px 12px 0;position:relative}
+.slug-input{
+  width:100%;padding:12px 14px;border-radius:10px;
+  background:var(--card);border:1.5px solid var(--green);
+  color:var(--text);font-size:13px;font-family:'Syne',sans-serif;
+  font-weight:700;letter-spacing:.15em;text-align:center;outline:none;
+  box-shadow:0 0 0 4px rgba(0,214,143,.08);
+}
+.slug-hint{text-align:center;font-size:9px;color:var(--text3);margin-top:5px}
+.slug-hint span{color:var(--green)}
+.divider{display:flex;align-items:center;gap:8px;margin:12px 12px 0}
+.div-line{flex:1;height:1px;background:rgba(255,255,255,.07)}
+.div-text{font-size:9px;color:var(--text3)}
+.recent-label{font-size:9px;color:var(--text3);margin:10px 12px 4px;letter-spacing:.05em;text-transform:uppercase}
+.recent-item{
+  margin:6px 12px 0;padding:9px 12px;border-radius:10px;
+  background:var(--card);border:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+}
+.recent-logo{
+  width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;
+}
+.recent-info{flex:1}
+.recent-name{font-size:10px;font-weight:600;color:var(--text);font-family:'Syne',sans-serif}
+.recent-meta{font-size:8px;color:var(--text3);margin-top:1px}
+.recent-badge{
+  padding:3px 7px;border-radius:99px;font-size:8px;font-weight:600;font-family:'Syne',sans-serif;
+}
+.rb-green{background:rgba(0,214,143,.15);color:var(--green);border:1px solid rgba(0,214,143,.2)}
+.rb-gold{background:rgba(255,184,0,.12);color:var(--gold);border:1px solid rgba(255,184,0,.2)}
+
+/* ===== SCREEN 4: INSCRIPTION ===== */
+.s4-head{padding:14px 12px 0}
+.s4-tournament-card{
+  margin:10px 12px 0;padding:10px 12px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(0,214,143,.1),rgba(0,214,143,.04));
+  border:1px solid rgba(0,214,143,.2);display:flex;align-items:center;gap:10px;
+}
+.s4-t-logo{width:32px;height:32px;border-radius:8px;background:rgba(0,214,143,.2);display:flex;align-items:center;justify-content:center;font-size:14px}
+.s4-t-info{}
+.s4-t-name{font-size:11px;font-weight:700;color:var(--text);font-family:'Syne',sans-serif}
+.s4-t-meta{font-size:8px;color:var(--text2);margin-top:1px}
+.idx-wrap{margin:10px 12px 0}
+.idx-label{font-size:9px;color:var(--text3);margin-bottom:4px;display:block}
+.idx-input-row{display:flex;gap:6px}
+.idx-input{
+  flex:1;padding:9px 10px;border-radius:8px;background:var(--card);
+  border:1px solid rgba(255,255,255,.1);color:var(--text);font-size:12px;
+  font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.1em;outline:none;
+}
+.idx-btn{
+  padding:9px 12px;border-radius:8px;background:var(--green);border:none;
+  color:#0A0F1E;font-size:11px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;white-space:nowrap;
+}
+.player-preview{
+  margin:10px 12px 0;padding:12px;border-radius:12px;
+  background:var(--card);border:1px solid rgba(255,255,255,.08);
+}
+.preview-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.preview-avatar{
+  width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1a3a28,#0d2218);
+  border:1px solid rgba(0,214,143,.3);display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.preview-team{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text)}
+.preview-div{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:99px;
+  background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.2);
+  font-size:8px;color:var(--gold);font-weight:600;margin-top:3px;
+}
+.preview-stats{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.06);padding-top:8px}
+.stat-item{flex:1;text-align:center}
+.stat-item:not(:last-child){border-right:1px solid rgba(255,255,255,.06)}
+.stat-val{font-size:14px;font-weight:700;color:var(--text);font-family:'Syne',sans-serif}
+.stat-label{font-size:8px;color:var(--text3);margin-top:1px}
+.nickname-input{margin:8px 12px 0}
+
+/* ===== SCREEN 5: UPLOAD LOGO ===== */
+.upload-hero{
+  margin:14px 12px 0;text-align:center;padding:20px 12px;
+  border-radius:14px;border:1.5px dashed rgba(255,255,255,.12);
+  background:rgba(255,255,255,.02);cursor:pointer;position:relative;overflow:hidden;
+}
+.upload-hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 120%,rgba(0,214,143,.06),transparent 70%);
+}
+.upload-avatar{
+  width:64px;height:64px;border-radius:16px;
+  background:linear-gradient(135deg,#0d2218,#1a3a28);
+  border:2px solid rgba(0,214,143,.3);
+  margin:0 auto 10px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;position:relative;z-index:1;
+}
+.upload-cta{font-size:11px;color:var(--text2);position:relative;z-index:1}
+.upload-cta span{color:var(--green);font-weight:600;display:block;font-size:12px;margin-bottom:2px}
+.preview-strip{margin:10px 12px 0;display:flex;gap:6px;overflow-x:hidden}
+.preview-opt{
+  width:52px;height:52px;border-radius:10px;flex-shrink:0;
+  background:var(--card);border:1.5px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;
+}
+.preview-opt.active{border-color:var(--green);background:rgba(0,214,143,.1)}
+.preview-opt:first-child{border-color:rgba(0,214,143,.5);background:rgba(0,214,143,.1)}
+.upload-info{
+  margin:10px 12px 0;padding:9px 12px;border-radius:9px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+}
+.upload-info-row{display:flex;justify-content:space-between;align-items:center;font-size:9px}
+.upload-info-row:not(:last-child){margin-bottom:5px}
+.ui-label{color:var(--text3)}
+.ui-val{color:var(--text2);font-weight:500}
+.ui-val.ok{color:var(--green)}
+.confirm-section{
+  margin:10px 12px 0;padding:10px 12px;border-radius:10px;
+  background:var(--card);border:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;gap:10px;
+}
+.confirm-thumb{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,#0d2218,#1a3a28);
+  border:1.5px solid rgba(0,214,143,.4);display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.confirm-details{flex:1}
+.confirm-name{font-size:11px;font-weight:600;color:var(--text);font-family:'Syne',sans-serif}
+.confirm-sub{font-size:8px;color:var(--text3);margin-top:1px}
+.confirm-check{
+  width:20px;height:20px;border-radius:50%;background:var(--green);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:#0A0F1E;font-weight:700;
+}
+
+/* ===== SCREEN 6: PENDING ===== */
+.pending-center{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 16px;text-align:center;
+}
+.pending-anim{
+  width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.08);
+  border-top-color:var(--green);position:relative;margin-bottom:16px;
+  animation:spin 2s linear infinite;
+}
+.pending-anim::after{
+  content:'';position:absolute;inset:8px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.04);border-top-color:rgba(0,214,143,.4);
+  animation:spin 1.4s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pending-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--text);margin-bottom:6px}
+.pending-sub{font-size:10px;color:var(--text2);line-height:1.6;margin-bottom:16px}
+.pending-card{
+  width:100%;padding:12px;border-radius:12px;
+  background:var(--card);border:1px solid rgba(255,255,255,.07);margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.pending-step-icon{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+.ps-done{background:rgba(0,214,143,.15);border:1px solid rgba(0,214,143,.25)}
+.ps-wait{background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.2)}
+.pending-step-info{flex:1;text-align:left}
+.pending-step-name{font-size:10px;font-weight:600;color:var(--text);font-family:'Syne',sans-serif}
+.pending-step-sub{font-size:8px;color:var(--text3);margin-top:1px}
+.pending-step-badge{
+  padding:3px 8px;border-radius:99px;font-size:8px;font-weight:700;font-family:'Syne',sans-serif;
+}
+.psb-done{background:rgba(0,214,143,.15);color:var(--green)}
+.psb-wait{background:rgba(255,184,0,.1);color:var(--gold)}
+.pending-notif{
+  width:100%;padding:9px 12px;border-radius:9px;
+  background:rgba(0,214,143,.06);border:1px solid rgba(0,214,143,.15);
+  font-size:9px;color:var(--text2);text-align:left;line-height:1.5;
+}
+.pending-notif span{color:var(--green);font-weight:600}
+
+/* Progress bar for form */
+.progress-bar{
+  height:2px;background:rgba(255,255,255,.06);margin:8px 12px 0;border-radius:99px;overflow:hidden;
+}
+.progress-fill{height:100%;background:var(--green);border-radius:99px;width:33%}
+</style>
+
+<div class="app">
+  <div class="nav-tabs" id="navTabs">
+    <div class="nav-tab active" onclick="goTo(0)">① Accueil</div>
+    <div class="nav-tab" onclick="goTo(1)">② Créer</div>
+    <div class="nav-tab" onclick="goTo(2)">③ Rejoindre</div>
+    <div class="nav-tab" onclick="goTo(3)">④ Inscription</div>
+    <div class="nav-tab" onclick="goTo(4)">⑤ Logo</div>
+    <div class="nav-tab" onclick="goTo(5)">⑥ Attente</div>
+  </div>
+
+  <div class="screens" id="screens">
+
+    <!-- SCREEN 1: LANDING -->
+    <div class="screen">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="s1-bg"></div>
+          <div class="s1-orb"></div>
+          <div class="s1-logo-wrap">
+            <div class="s1-logo">DLS<span>Hub</span></div>
+            <div class="s1-tagline">Dream League Soccer 26</div>
+            <div class="s1-badge">Tracker FTGames intégré</div>
+          </div>
+          <div class="s1-hero">
+            <div class="s1-hero-title">Gérez vos tournois<br>comme un pro</div>
+            <div class="s1-hero-sub">Brackets, classements, stats automatiques.<br>Créez ou rejoignez en 30 secondes.</div>
+          </div>
+          <div class="s1-btns">
+            <button class="btn-primary" onclick="goTo(1)">+ Créer un tournoi</button>
+            <button class="btn-outline" onclick="goTo(2)">Rejoindre avec un lien</button>
+          </div>
+          <div class="s1-join-row">
+            <span class="s1-join-icon">🔗</span>
+            <div class="s1-join-text">
+              <b>Tu as un lien d'invitation ?</b>
+              Colle le code ou ouvre directement depuis le lien.
+            </div>
+            <div class="s1-join-btn" onclick="goTo(2)">→ Entrer</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <div class="screen-num">1</div>
+        Accueil
+      </div>
+    </div>
+
+    <!-- SCREEN 2: CRÉER TOURNOI -->
+    <div class="screen">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-content" style="background:var(--navy2);overflow-y:auto">
+          <div class="s2-head">
+            <div class="s2-back">Retour</div>
+            <div class="s2-title">Nouveau tournoi</div>
+          </div>
+          <div class="s2-step">
+            <div class="s2-step-item active">INFOS</div>
+            <div class="s2-step-item todo">FORMAT</div>
+            <div class="s2-step-item todo">CONFIRM.</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <div class="form-group">
+            <label class="form-label">Nom du tournoi</label>
+            <div class="form-input focused" style="color:var(--text)">Ligue des Champions IAI 🏆</div>
+          </div>
+          <div class="logo-upload">
+            <div class="logo-placeholder">🏟️</div>
+            <div class="logo-text">
+              <span>Ajouter un logo</span>
+              JPG, PNG — max 5MB
+            </div>
+          </div>
+          <div style="padding:6px 12px 0;font-size:9px;color:var(--text3);letter-spacing:.05em;text-transform:uppercase">Mode de tournoi</div>
+          <div class="type-grid">
+            <div class="type-card sel">
+              <span class="type-icon">🏆</span>
+              <div class="type-name">Élim.</div>
+            </div>
+            <div class="type-card">
+              <span class="type-icon">⚽</span>
+              <div class="type-name">Poules</div>
+            </div>
+            <div class="type-card">
+              <span class="type-icon">📊</span>
+              <div class="type-name">Champ.</div>
+            </div>
+          </div>
+          <div class="form-row" style="padding:0 12px">
+            <div class="form-group">
+              <label class="form-label">Équipes</label>
+              <div class="form-input" style="text-align:center;font-weight:700">8</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Format élim.</label>
+              <div class="form-input" style="font-size:9px;color:var(--text2)">Simple ▾</div>
+            </div>
+          </div>
+          <div class="btn-wrap">
+            <button class="btn-primary">Suivant →</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <div class="screen-num">2</div>
+        Créer
+      </div>
+    </div>
+
+    <!-- SCREEN 3: REJOINDRE -->
+    <div class="screen">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-content" style="background:var(--navy2);overflow-y:auto">
+          <div class="s3-hero">
+            <div class="s3-icon">🔗</div>
+            <div class="s3-title">Rejoindre un tournoi</div>
+            <div class="s3-sub">Entre le code à 8 caractères reçu par le créateur du tournoi.</div>
+          </div>
+          <div class="slug-input-wrap">
+            <input class="slug-input" value="K7F2XQ9A" readonly />
+            <div class="slug-hint">Code valide · <span>Tournoi trouvé ✓</span></div>
+          </div>
+          <div class="btn-wrap" style="margin-top:10px">
+            <button class="btn-primary" onclick="goTo(3)">Rejoindre ce tournoi →</button>
+          </div>
+          <div class="divider">
+            <div class="div-line"></div>
+            <div class="div-text">Tournois récents</div>
+            <div class="div-line"></div>
+          </div>
+          <div class="recent-item" onclick="goTo(3)">
+            <div class="recent-logo" style="background:rgba(255,184,0,.1);font-size:14px">🏆</div>
+            <div class="recent-info">
+              <div class="recent-name">Ligue des Champions IAI</div>
+              <div class="recent-meta">8 joueurs · Élimination simple</div>
+            </div>
+            <div class="recent-badge rb-green">En cours</div>
+          </div>
+          <div class="recent-item">
+            <div class="recent-logo" style="background:rgba(138,99,255,.1);font-size:14px">⚡</div>
+            <div class="recent-info">
+              <div class="recent-name">Weekend Warriors Cup</div>
+              <div class="recent-meta">16 joueurs · Poules + élim.</div>
+            </div>
+            <div class="recent-badge rb-gold">Inscriptions</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <div class="screen-num">3</div>
+        Rejoindre
+      </div>
+    </div>
+
+    <!-- SCREEN 4: INSCRIPTION -->
+    <div class="screen">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-content" style="background:var(--navy2);overflow-y:auto">
+          <div class="s4-head">
+            <div class="s2-back" style="margin-bottom:6px">Retour</div>
+            <div class="s2-title">S'inscrire</div>
+          </div>
+          <div class="s4-tournament-card">
+            <div class="s4-t-logo">🏆</div>
+            <div class="s4-t-info">
+              <div class="s4-t-name">Ligue des Champions IAI</div>
+              <div class="s4-t-meta">5 / 8 joueurs inscrits · Élimination simple</div>
+            </div>
+          </div>
+          <div class="idx-wrap">
+            <label class="form-label" style="display:block;margin-bottom:4px">Ton identifiant DLS (idx)</label>
+            <div class="idx-input-row">
+              <div class="idx-input">k5dfr5xx</div>
+              <button class="idx-btn">Vérifier</button>
+            </div>
+          </div>
+          <div class="player-preview">
+            <div class="preview-header">
+              <div class="preview-avatar">🦅</div>
+              <div>
+                <div class="preview-team">FC Lomé Eagles</div>
+                <div class="preview-div">★ ÉLITE DIVISION I</div>
+              </div>
+            </div>
+            <div class="preview-stats">
+              <div class="stat-item">
+                <div class="stat-val">147</div>
+                <div class="stat-label">Joués</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val" style="color:var(--green)">89</div>
+                <div class="stat-label">Victoires</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val" style="color:var(--red)">31</div>
+                <div class="stat-label">Défaites</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="padding:0 0 0 0;margin:8px 12px 0">
+            <label class="form-label">Pseudo dans le tournoi</label>
+            <div class="form-input focused">RolandDLS26</div>
+          </div>
+          <div class="btn-wrap">
+            <button class="btn-primary" onclick="goTo(4)">Continuer → Logo équipe</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <div class="screen-num">4</div>
+        Inscription
+      </div>
+    </div>
+
+    <!-- SCREEN 5: UPLOAD LOGO -->
+    <div class="screen">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-content" style="background:var(--navy2);overflow-y:auto">
+          <div class="s2-head">
+            <div class="s2-back">Retour</div>
+            <div class="s2-title">Logo de ton équipe</div>
+          </div>
+          <div class="upload-hero">
+            <div class="upload-avatar">🦅</div>
+            <div class="upload-cta">
+              <span>Appuie pour uploader</span>
+              JPG, PNG, WEBP — Max 5MB
+            </div>
+          </div>
+          <div style="padding:8px 12px 0;font-size:9px;color:var(--text3);letter-spacing:.05em;text-transform:uppercase">Ou choisis un emoji</div>
+          <div class="preview-strip">
+            <div class="preview-opt active">🦅</div>
+            <div class="preview-opt">🦁</div>
+            <div class="preview-opt">🐉</div>
+            <div class="preview-opt">⚡</div>
+            <div class="preview-opt">🔥</div>
+            <div class="preview-opt">💎</div>
+          </div>
+          <div class="upload-info">
+            <div class="upload-info-row">
+              <span class="ui-label">Fichier</span>
+              <span class="ui-val ok">eagles_logo.png ✓</span>
+            </div>
+            <div class="upload-info-row">
+              <span class="ui-label">Taille</span>
+              <span class="ui-val">1.2 MB</span>
+            </div>
+            <div class="upload-info-row">
+              <span class="ui-label">Stockage</span>
+              <span class="ui-val">Cloudinary CDN</span>
+            </div>
+          </div>
+          <div class="confirm-section">
+            <div class="confirm-thumb">🦅</div>
+            <div class="confirm-details">
+              <div class="confirm-name">FC Lomé Eagles</div>
+              <div class="confirm-sub">Logo prêt · idx: k5dfr5xx</div>
+            </div>
+            <div class="confirm-check">✓</div>
+          </div>
+          <div class="btn-wrap">
+            <button class="btn-primary" onclick="goTo(5)">Envoyer ma demande →</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <div class="screen-num">5</div>
+        Logo
+      </div>
+    </div>
+
+    <!-- SCREEN 6: ATTENTE -->
+    <div class="screen">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-content" style="background:var(--navy2)">
+          <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 14px;text-align:center">
+            <div class="pending-anim"></div>
+            <div class="pending-title">Demande envoyée !</div>
+            <div class="pending-sub">Le créateur doit valider ton inscription.<br>Tu seras notifié dès la réponse.</div>
+            <div class="pending-card">
+              <div class="pending-step-icon ps-done">✓</div>
+              <div class="pending-step-info">
+                <div class="pending-step-name">Identité DLL vérifiée</div>
+                <div class="pending-step-sub">FC Lomé Eagles · Élite Div. I</div>
+              </div>
+              <div class="pending-step-badge psb-done">OK</div>
+            </div>
+            <div class="pending-card">
+              <div class="pending-step-icon ps-done">✓</div>
+              <div class="pending-step-info">
+                <div class="pending-step-name">Logo uploadé</div>
+                <div class="pending-step-sub">Cloudinary · eagles_logo.png</div>
+              </div>
+              <div class="pending-step-badge psb-done">OK</div>
+            </div>
+            <div class="pending-card">
+              <div class="pending-step-icon ps-wait">⏳</div>
+              <div class="pending-step-info">
+                <div class="pending-step-name">Validation créateur</div>
+                <div class="pending-step-sub">Ligue des Champions IAI</div>
+              </div>
+              <div class="pending-step-badge psb-wait">En attente</div>
+            </div>
+            <div class="pending-notif">
+              <span>Pas besoin de rester sur cette page.</span><br>
+              Reviens sur ce lien pour voir si tu es accepté.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">
+        <div class="screen-num">6</div>
+        Attente
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let cur = 0;
+function goTo(i) {
+  cur = i;
+  document.getElementById('screens').style.transform = `translateX(-${i*100}%)`;
+  document.querySelectorAll('.nav-tab').forEach((t,j) => {
+    t.classList.toggle('active', j === i);
+  });
+}
+</script>

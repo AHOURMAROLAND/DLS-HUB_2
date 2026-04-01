@@ -1,0 +1,741 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#00D68F;--gd:#00A36D;--gg:rgba(0,214,143,0.15);
+  --nv:#0A0F1E;--nv2:#111827;--nv3:#1A2235;--nv4:#222D42;
+  --tx:#F0F4FF;--tx2:#8B9BC8;--tx3:#4A5880;
+  --rd:#FF4F5E;--gld:#FFB800;--cd:#161E30;
+  --orng:#FF8C42;
+  font-family:'DM Sans',sans-serif;
+}
+body{background:#0d1219;overflow:hidden}
+.app{width:100%;height:540px;position:relative;overflow:hidden}
+
+.nav-tabs{display:flex;justify-content:center;gap:5px;padding:12px 8px 8px;flex-wrap:nowrap;position:relative;z-index:10}
+.nav-tab{
+  padding:5px 11px;border-radius:99px;font-size:10.5px;font-weight:500;
+  cursor:pointer;transition:all .2s;border:1px solid transparent;
+  font-family:'DM Sans',sans-serif;letter-spacing:.01em;white-space:nowrap;flex-shrink:0;
+}
+.nav-tab.active{background:var(--g);color:#0A0F1E;border-color:var(--g)}
+.nav-tab:not(.active){background:rgba(255,255,255,.04);color:var(--tx2);border-color:rgba(255,255,255,.08)}
+.nav-tab:not(.active):hover{border-color:rgba(0,214,143,.3);color:var(--g)}
+
+.screens{display:flex;height:476px;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.screen{min-width:100%;height:100%;display:flex;justify-content:center;align-items:flex-start;padding:6px 10px;gap:10px;overflow-y:auto}
+
+.phone{
+  width:224px;height:450px;background:var(--nv2);border-radius:28px;
+  border:1.5px solid rgba(255,255,255,.1);overflow:hidden;position:relative;
+  box-shadow:0 20px 50px rgba(0,0,0,.7);flex-shrink:0;
+}
+.notch{width:70px;height:6px;background:rgba(255,255,255,.12);border-radius:99px;margin:10px auto 0;position:relative;z-index:2}
+.pc{height:calc(100% - 26px);overflow-y:auto;overflow-x:hidden;position:relative}
+.pc::-webkit-scrollbar{width:0}
+
+.slabel{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  color:var(--tx3);writing-mode:vertical-rl;letter-spacing:.1em;text-transform:uppercase;
+  opacity:.55;display:flex;align-items:center;gap:6px;padding:6px 0;align-self:center;
+}
+.snum{
+  width:20px;height:20px;border-radius:50%;background:var(--gg);
+  border:1px solid var(--g);color:var(--g);font-size:9px;
+  display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;
+  writing-mode:horizontal-tb;flex-shrink:0;
+}
+
+/* shared atoms */
+.hd{padding:14px 12px 0}
+.back{font-size:9px;color:var(--tx3);margin-bottom:6px;display:flex;align-items:center;gap:3px}
+.back::before{content:'←'}
+.title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--tx)}
+.sub{font-size:9px;color:var(--tx2);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;font-size:8px;font-weight:600;font-family:'Syne',sans-serif}
+.pill-g{background:rgba(0,214,143,.14);color:var(--g);border:1px solid rgba(0,214,143,.25)}
+.pill-gld{background:rgba(255,184,0,.12);color:var(--gld);border:1px solid rgba(255,184,0,.2)}
+.pill-rd{background:rgba(255,79,94,.12);color:var(--rd);border:1px solid rgba(255,79,94,.2)}
+.pill-b{background:rgba(55,138,221,.12);color:#378ADD;border:1px solid rgba(55,138,221,.2)}
+.pill-o{background:rgba(255,140,66,.12);color:var(--orng);border:1px solid rgba(255,140,66,.2)}
+.btn-p{width:100%;padding:10px;border-radius:10px;border:none;background:var(--g);color:#0A0F1E;font-size:11px;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer}
+.btn-o{width:100%;padding:9px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--tx);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-rd{width:100%;padding:9px;border-radius:10px;background:rgba(255,79,94,.1);border:1px solid rgba(255,79,94,.2);color:var(--rd);font-size:11px;font-weight:600;cursor:pointer;font-family:'Syne',sans-serif}
+.sep{height:1px;background:rgba(255,255,255,.06);margin:10px 12px}
+.bwrap{padding:8px 12px 12px}
+
+/* ====== S7: DASHBOARD PRINCIPAL ====== */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 12px 0}
+.stat-card{padding:10px;border-radius:11px;background:var(--cd);border:1px solid rgba(255,255,255,.07)}
+.stat-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--tx)}
+.stat-lbl{font-size:8px;color:var(--tx3);margin-top:2px;letter-spacing:.04em}
+.stat-delta{font-size:8px;margin-top:3px}
+.delta-g{color:var(--g)}.delta-gld{color:var(--gld)}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 12px 0}
+.action-card{
+  padding:11px 10px;border-radius:11px;background:var(--cd);
+  border:1px solid rgba(255,255,255,.07);cursor:pointer;
+  display:flex;flex-direction:column;gap:5px;transition:border-color .15s;
+}
+.action-card:hover{border-color:rgba(0,214,143,.3)}
+.action-card.alert{border-color:rgba(255,184,0,.25);background:rgba(255,184,0,.05)}
+.ac-icon{font-size:18px}
+.ac-name{font-size:10px;font-weight:600;color:var(--tx);font-family:'Syne',sans-serif}
+.ac-sub{font-size:8px;color:var(--tx3)}
+.invite-box{
+  margin:10px 12px 0;padding:10px 12px;border-radius:10px;
+  background:rgba(0,214,143,.07);border:1px solid rgba(0,214,143,.18);
+}
+.inv-label{font-size:8px;color:var(--tx3);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase}
+.inv-code{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--g);letter-spacing:.2em}
+.inv-sub{font-size:8px;color:var(--tx3);margin-top:3px}
+.copy-btn{
+  float:right;margin-top:-18px;padding:4px 9px;border-radius:7px;
+  background:rgba(0,214,143,.15);border:1px solid rgba(0,214,143,.3);
+  color:var(--g);font-size:8px;font-weight:600;cursor:pointer;
+}
+.timeline{padding:0 12px}
+.tl-item{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.tl-dot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.tl-dot-g{background:var(--g)}.tl-dot-gld{background:var(--gld)}.tl-dot-b{background:#378ADD}
+.tl-txt{font-size:9px;color:var(--tx2);line-height:1.4;flex:1}
+.tl-txt b{color:var(--tx);font-weight:600}
+.tl-time{font-size:8px;color:var(--tx3);white-space:nowrap}
+
+/* ====== S8: GESTION INSCRIPTIONS ====== */
+.filter-row{display:flex;gap:5px;padding:8px 12px 0;overflow-x:auto}
+.filter-row::-webkit-scrollbar{height:0}
+.ftag{padding:4px 9px;border-radius:99px;font-size:9px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Syne',sans-serif}
+.ftag.on{background:var(--g);color:#0A0F1E;border:none}
+.ftag.off{background:rgba(255,255,255,.04);color:var(--tx2);border:1px solid rgba(255,255,255,.08)}
+.player-list{padding:0 12px}
+.pcard{
+  display:flex;align-items:center;gap:9px;padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;
+}
+.pcard:last-child{border-bottom:none}
+.pavatar{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+.pinfo{flex:1;min-width:0}
+.pname{font-size:10px;font-weight:700;color:var(--tx);font-family:'Syne',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta{font-size:8px;color:var(--tx3);margin-top:1px}
+.pactions{display:flex;gap:4px}
+.pac-btn{
+  width:26px;height:26px;border-radius:7px;border:none;
+  display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;
+}
+.pac-ok{background:rgba(0,214,143,.15);color:var(--g)}
+.pac-no{background:rgba(255,79,94,.12);color:var(--rd)}
+.pac-eye{background:rgba(255,255,255,.06);color:var(--tx2)}
+.stats-mini{display:flex;gap:6px;margin-top:3px}
+.sm-item{font-size:8px;color:var(--tx3)}
+.sm-item span{color:var(--tx2);font-weight:600}
+.accepted-check{
+  width:22px;height:22px;border-radius:50%;background:rgba(0,214,143,.15);
+  border:1px solid rgba(0,214,143,.3);display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--g);
+}
+.rejected-x{
+  width:22px;height:22px;border-radius:50%;background:rgba(255,79,94,.12);
+  border:1px solid rgba(255,79,94,.2);display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--rd);
+}
+
+/* ====== S9: TIRAGE AU SORT ====== */
+.draw-groups{padding:0 12px}
+.group-block{
+  margin-top:10px;padding:10px;border-radius:11px;
+  background:var(--cd);border:1px solid rgba(255,255,255,.07);
+}
+.group-title{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:800;
+  color:var(--g);margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.group-title::after{content:'';flex:1;height:1px;background:rgba(0,214,143,.15)}
+.draw-slot{
+  display:flex;align-items:center;gap:8px;padding:5px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.draw-slot:last-child{border:none}
+.slot-num{
+  width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.06);
+  font-size:8px;font-weight:700;color:var(--tx3);display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;flex-shrink:0;
+}
+.slot-avatar{font-size:14px;flex-shrink:0}
+.slot-info{flex:1}
+.slot-name{font-size:10px;font-weight:600;color:var(--tx);font-family:'Syne',sans-serif}
+.slot-div{font-size:8px;color:var(--tx3);margin-top:1px}
+.draw-actions{padding:8px 12px 0;display:flex;gap:7px}
+.btn-regen{
+  flex:1;padding:9px;border-radius:10px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);color:var(--tx2);font-size:10px;cursor:pointer;font-family:'Syne',sans-serif;
+}
+.btn-valid{
+  flex:1;padding:9px;border-radius:10px;background:var(--g);border:none;
+  color:#0A0F1E;font-size:10px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;
+}
+.algo-badge{
+  margin:8px 12px 0;padding:7px 10px;border-radius:8px;
+  background:rgba(55,138,221,.08);border:1px solid rgba(55,138,221,.15);
+  font-size:8px;color:#378ADD;display:flex;align-items:center;gap:6px;
+}
+.algo-icon{width:14px;height:14px;border-radius:50%;background:rgba(55,138,221,.2);display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0}
+
+/* ====== S10: VALIDATION MATCH ====== */
+.match-pending{
+  margin:10px 12px 0;padding:12px;border-radius:12px;
+  background:var(--cd);border:1px solid rgba(255,184,0,.2);
+}
+.mp-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mp-vs{display:flex;align-items:center;gap:6px;flex:1}
+.mp-team{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.mp-avatar{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.mp-name{font-size:8px;font-weight:600;color:var(--tx);font-family:'Syne',sans-serif;text-align:center}
+.mp-center{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--tx3)}
+.match-options{display:flex;flex-direction:column;gap:5px}
+.mo-item{
+  padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);cursor:pointer;display:flex;align-items:center;gap:8px;
+  transition:border-color .15s;
+}
+.mo-item:hover,.mo-item.sel{border-color:var(--g);background:rgba(0,214,143,.06)}
+.mo-score{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--tx);
+  min-width:48px;text-align:center;
+}
+.mo-meta{flex:1}
+.mo-time{font-size:8px;color:var(--tx3)}
+.mo-scorers{font-size:8px;color:var(--tx2);margin-top:1px}
+.mo-radio{
+  width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;
+}
+.mo-radio.on{border-color:var(--g);background:var(--g)}
+.manual-section{
+  margin:8px 12px 0;padding:9px 11px;border-radius:10px;
+  background:rgba(255,79,94,.06);border:1px solid rgba(255,79,94,.15);
+}
+.ms-label{font-size:8px;color:var(--rd);margin-bottom:6px;font-weight:600;display:flex;align-items:center;gap:4px}
+.ms-inputs{display:flex;align-items:center;gap:8px}
+.ms-input{
+  flex:1;padding:7px;border-radius:7px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,79,94,.2);color:var(--tx);font-size:16px;font-weight:700;
+  font-family:'Syne',sans-serif;text-align:center;outline:none;
+}
+.ms-sep{font-size:12px;color:var(--tx3);font-weight:700}
+.validate-bar{padding:8px 12px 0;display:flex;gap:6px}
+.vb-cancel{flex:1;padding:9px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--tx2);font-size:10px;cursor:pointer}
+.vb-ok{flex:2;padding:9px;border-radius:10px;background:var(--g);border:none;color:#0A0F1E;font-size:10px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif}
+
+/* ====== S11: PARAMETRES ====== */
+.param-section{padding:0 12px;margin-top:10px}
+.ps-label{font-size:8px;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.ps-card{background:var(--cd);border-radius:11px;border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.ps-row{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;
+}
+.ps-row:last-child{border:none}
+.ps-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.ps-info{flex:1}
+.ps-name{font-size:10px;font-weight:600;color:var(--tx);font-family:'Syne',sans-serif}
+.ps-detail{font-size:8px;color:var(--tx3);margin-top:1px}
+.ps-arrow{font-size:10px;color:var(--tx3)}
+.toggle{
+  width:32px;height:18px;border-radius:99px;background:var(--g);
+  position:relative;cursor:pointer;flex-shrink:0;
+}
+.toggle::after{
+  content:'';position:absolute;top:3px;right:3px;width:12px;height:12px;
+  border-radius:50%;background:#0A0F1E;transition:right .2s;
+}
+.toggle.off{background:rgba(255,255,255,.15)}
+.toggle.off::after{right:auto;left:3px}
+.danger-zone{margin:10px 12px 0;padding:10px 12px;border-radius:10px;background:rgba(255,79,94,.06);border:1px solid rgba(255,79,94,.15)}
+.dz-label{font-size:8px;color:var(--rd);font-weight:600;margin-bottom:6px}
+.dz-btn{width:100%;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,79,94,.3);color:var(--rd);font-size:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600}
+</style>
+
+<div class="app">
+  <div class="nav-tabs" id="navTabs">
+    <div class="nav-tab active" onclick="goTo(0)">⑦ Dashboard</div>
+    <div class="nav-tab" onclick="goTo(1)">⑧ Inscriptions</div>
+    <div class="nav-tab" onclick="goTo(2)">⑨ Tirage</div>
+    <div class="nav-tab" onclick="goTo(3)">⑩ Validation match</div>
+    <div class="nav-tab" onclick="goTo(4)">⑪ Paramètres</div>
+  </div>
+
+  <div class="screens" id="screens">
+
+    <!-- S7: DASHBOARD PRINCIPAL -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="title">Ligue des Champions IAI</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+              <div class="pill pill-gld">● Inscriptions ouvertes</div>
+              <div class="pill pill-b">8 équipes</div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="stat-val">5<span style="font-size:12px;color:var(--tx3)">/8</span></div>
+              <div class="stat-lbl">Joueurs inscrits</div>
+              <div class="stat-delta delta-gld">2 en attente</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">0</div>
+              <div class="stat-lbl">Matchs joués</div>
+              <div class="stat-delta delta-g">Tirage non fait</div>
+            </div>
+          </div>
+
+          <div class="invite-box" style="margin:10px 12px 0;padding:10px 12px">
+            <div class="inv-label">Lien d'invitation</div>
+            <div class="inv-code">K7F2XQ9A</div>
+            <div class="inv-sub">dlshub.app/join/K7F2XQ9A</div>
+            <div class="copy-btn">Copier</div>
+          </div>
+
+          <div class="action-grid">
+            <div class="action-card alert" onclick="goTo(1)">
+              <div class="ac-icon">📋</div>
+              <div class="ac-name">Inscriptions</div>
+              <div class="ac-sub">2 en attente</div>
+              <div class="pill pill-gld" style="margin-top:2px;font-size:7px">Action requise</div>
+            </div>
+            <div class="action-card" onclick="goTo(2)">
+              <div class="ac-icon">🎲</div>
+              <div class="ac-name">Tirage au sort</div>
+              <div class="ac-sub">Disponible à 8/8</div>
+            </div>
+            <div class="action-card" onclick="goTo(3)">
+              <div class="ac-icon">⚽</div>
+              <div class="ac-name">Valider match</div>
+              <div class="ac-sub">Aucun en attente</div>
+            </div>
+            <div class="action-card" onclick="goTo(4)">
+              <div class="ac-icon">⚙️</div>
+              <div class="ac-name">Paramètres</div>
+              <div class="ac-sub">Modifier tournoi</div>
+            </div>
+          </div>
+
+          <div style="padding:10px 12px 4px;font-size:8px;color:var(--tx3);letter-spacing:.05em;text-transform:uppercase">Activité récente</div>
+          <div class="timeline" style="padding:0 12px">
+            <div class="tl-item">
+              <div class="tl-dot tl-dot-gld"></div>
+              <div class="tl-txt"><b>RolandDLS26</b> a rejoint · inscription en attente</div>
+              <div class="tl-time">il y a 5min</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot tl-dot-g"></div>
+              <div class="tl-txt"><b>AxelFC</b> accepté · FC Lomé Eagles</div>
+              <div class="tl-time">il y a 1h</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot tl-dot-b"></div>
+              <div class="tl-txt">Tournoi créé · 8 places ouvertes</div>
+              <div class="tl-time">hier</div>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+        </div>
+      </div>
+      <div class="slabel">
+        <div class="snum">7</div>
+        Dashboard
+      </div>
+    </div>
+
+    <!-- S8: GESTION INSCRIPTIONS -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="back">Dashboard</div>
+            <div class="title">Inscriptions</div>
+            <div style="display:flex;gap:5px;margin-top:4px">
+              <div class="pill pill-gld">2 en attente</div>
+              <div class="pill pill-g">3 acceptés</div>
+              <div class="pill pill-rd">1 refusé</div>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="ftag on">Tous (6)</div>
+            <div class="ftag off">En attente</div>
+            <div class="ftag off">Acceptés</div>
+            <div class="ftag off">Refusés</div>
+          </div>
+
+          <div class="player-list" style="margin-top:8px">
+
+            <div class="pcard">
+              <div class="pavatar" style="background:rgba(255,184,0,.1)">🦅</div>
+              <div class="pinfo">
+                <div class="pname">RolandDLS26</div>
+                <div class="pmeta">FC Lomé Eagles · Élite Div. I</div>
+                <div class="stats-mini">
+                  <div class="sm-item">Joués: <span>147</span></div>
+                  <div class="sm-item">V: <span>89</span></div>
+                  <div class="sm-item">D: <span>31</span></div>
+                </div>
+              </div>
+              <div class="pactions">
+                <button class="pac-btn pac-ok">✓</button>
+                <button class="pac-btn pac-no">✕</button>
+                <button class="pac-btn pac-eye">👁</button>
+              </div>
+            </div>
+
+            <div class="pcard">
+              <div class="pavatar" style="background:rgba(138,99,255,.1)">⚡</div>
+              <div class="pinfo">
+                <div class="pname">StrikerKofi</div>
+                <div class="pmeta">Thunder Accra · Div. II</div>
+                <div class="stats-mini">
+                  <div class="sm-item">Joués: <span>98</span></div>
+                  <div class="sm-item">V: <span>54</span></div>
+                  <div class="sm-item">D: <span>28</span></div>
+                </div>
+              </div>
+              <div class="pactions">
+                <button class="pac-btn pac-ok">✓</button>
+                <button class="pac-btn pac-no">✕</button>
+                <button class="pac-btn pac-eye">👁</button>
+              </div>
+            </div>
+
+            <div class="sep" style="margin:4px 0"></div>
+
+            <div class="pcard">
+              <div class="pavatar" style="background:rgba(0,214,143,.1)">🦁</div>
+              <div class="pinfo">
+                <div class="pname">AxelFC</div>
+                <div class="pmeta">Lions Cotonou · Élite Div. I</div>
+              </div>
+              <div class="accepted-check">✓</div>
+            </div>
+
+            <div class="pcard">
+              <div class="pavatar" style="background:rgba(55,138,221,.1)">🔥</div>
+              <div class="pinfo">
+                <div class="pname">MasterDribble</div>
+                <div class="pmeta">Inferno FC · Div. II</div>
+              </div>
+              <div class="accepted-check">✓</div>
+            </div>
+
+            <div class="pcard">
+              <div class="pavatar" style="background:rgba(0,214,143,.08)">💎</div>
+              <div class="pinfo">
+                <div class="pname">DiamondStriker</div>
+                <div class="pmeta">Crystal United · Élite Div. I</div>
+              </div>
+              <div class="accepted-check">✓</div>
+            </div>
+
+            <div class="pcard">
+              <div class="pavatar" style="background:rgba(255,79,94,.08)">🐉</div>
+              <div class="pinfo">
+                <div class="pname">DragonGK</div>
+                <div class="pmeta">idx invalide · Vérifié KO</div>
+              </div>
+              <div class="rejected-x">✕</div>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+        </div>
+      </div>
+      <div class="slabel">
+        <div class="snum">8</div>
+        Inscriptions
+      </div>
+    </div>
+
+    <!-- S9: TIRAGE AU SORT -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="back">Dashboard</div>
+            <div class="title">Tirage au sort</div>
+            <div class="sub">8 joueurs · Élimination simple</div>
+          </div>
+
+          <div class="algo-badge">
+            <div class="algo-icon">⚖</div>
+            Algorithme balanced_draw · Trié par division DLL
+          </div>
+
+          <div class="draw-groups">
+            <div class="group-block">
+              <div class="group-title">Quart de finale 1</div>
+              <div class="draw-slot">
+                <div class="slot-num">1</div>
+                <div class="slot-avatar">🦅</div>
+                <div class="slot-info">
+                  <div class="slot-name">RolandDLS26</div>
+                  <div class="slot-div">Élite Div. I · Tête de série</div>
+                </div>
+                <div class="pill pill-gld" style="font-size:7px">★ Top</div>
+              </div>
+              <div class="draw-slot">
+                <div class="slot-num">2</div>
+                <div class="slot-avatar">⚡</div>
+                <div class="slot-info">
+                  <div class="slot-name">StrikerKofi</div>
+                  <div class="slot-div">Division II</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="group-block">
+              <div class="group-title">Quart de finale 2</div>
+              <div class="draw-slot">
+                <div class="slot-num">1</div>
+                <div class="slot-avatar">🦁</div>
+                <div class="slot-info">
+                  <div class="slot-name">AxelFC</div>
+                  <div class="slot-div">Élite Div. I · Tête de série</div>
+                </div>
+                <div class="pill pill-gld" style="font-size:7px">★ Top</div>
+              </div>
+              <div class="draw-slot">
+                <div class="slot-num">2</div>
+                <div class="slot-avatar">🔥</div>
+                <div class="slot-info">
+                  <div class="slot-name">MasterDribble</div>
+                  <div class="slot-div">Division II</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="draw-actions">
+            <button class="btn-regen">↺ Régénérer</button>
+            <button class="btn-valid">Valider le tirage ✓</button>
+          </div>
+          <div style="margin:7px 12px 0;font-size:8px;color:var(--tx3);text-align:center">Seule la validation lance le tournoi</div>
+          <div style="height:12px"></div>
+        </div>
+      </div>
+      <div class="slabel">
+        <div class="snum">9</div>
+        Tirage
+      </div>
+    </div>
+
+    <!-- S10: VALIDATION MATCH -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="back">Dashboard</div>
+            <div class="title">Valider un match</div>
+            <div class="sub">QDF 1 · Élimination simple</div>
+          </div>
+
+          <div class="match-pending">
+            <div class="mp-header">
+              <div class="mp-vs">
+                <div class="mp-team">
+                  <div class="mp-avatar" style="background:rgba(255,184,0,.1)">🦅</div>
+                  <div class="mp-name">RolandDLS26</div>
+                </div>
+                <div class="mp-center">VS</div>
+                <div class="mp-team">
+                  <div class="mp-avatar" style="background:rgba(138,99,255,.1)">⚡</div>
+                  <div class="mp-name">StrikerKofi</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:8px;color:var(--tx3);margin-bottom:7px;display:flex;align-items:center;gap:4px">
+              <span>3 derniers matchs FTGames tracker</span>
+              <div class="pill pill-b" style="font-size:7px">● Live</div>
+            </div>
+
+            <div class="match-options">
+              <div class="mo-item sel">
+                <div class="mo-radio on"></div>
+                <div class="mo-score">3 – 1</div>
+                <div class="mo-meta">
+                  <div class="mo-time">Aujourd'hui 14h32 · 90min</div>
+                  <div class="mo-scorers">Buts: Ronaldo ×2, Messi · Adv: Neymar</div>
+                </div>
+              </div>
+              <div class="mo-item">
+                <div class="mo-radio"></div>
+                <div class="mo-score">2 – 2</div>
+                <div class="mo-meta">
+                  <div class="mo-time">Hier 20h15 · 90min</div>
+                  <div class="mo-scorers">Buts: Salah ×2 · Adv: Mbappe ×2</div>
+                </div>
+              </div>
+              <div class="mo-item">
+                <div class="mo-radio"></div>
+                <div class="mo-score">1 – 4</div>
+                <div class="mo-meta">
+                  <div class="mo-time">Avant-hier 18h05 · 90min</div>
+                  <div class="mo-scorers">Buts: Vini · Adv: Benzema ×3, Haaland</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="manual-section">
+            <div class="ms-label">✎ Score manuel (affiché en rouge)</div>
+            <div class="ms-inputs">
+              <input class="ms-input" type="number" value="3" min="0" max="99" />
+              <div class="ms-sep">–</div>
+              <input class="ms-input" type="number" value="1" min="0" max="99" />
+            </div>
+          </div>
+
+          <div class="validate-bar">
+            <button class="vb-cancel">Annuler</button>
+            <button class="vb-ok">✓ Valider ce score</button>
+          </div>
+          <div style="margin:6px 12px 0;font-size:8px;color:var(--tx3);text-align:center">Broadcast WebSocket → tous les clients</div>
+          <div style="height:12px"></div>
+        </div>
+      </div>
+      <div class="slabel">
+        <div class="snum">10</div>
+        Validation
+      </div>
+    </div>
+
+    <!-- S11: PARAMÈTRES -->
+    <div class="screen">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="pc">
+          <div class="hd">
+            <div class="back">Dashboard</div>
+            <div class="title">Paramètres</div>
+            <div class="sub">Ligue des Champions IAI</div>
+          </div>
+
+          <div class="param-section">
+            <div class="ps-label">Informations</div>
+            <div class="ps-card">
+              <div class="ps-row">
+                <div class="ps-icon" style="background:rgba(0,214,143,.1)">✏</div>
+                <div class="ps-info">
+                  <div class="ps-name">Nom du tournoi</div>
+                  <div class="ps-detail">Ligue des Champions IAI</div>
+                </div>
+                <div class="ps-arrow">›</div>
+              </div>
+              <div class="ps-row">
+                <div class="ps-icon" style="background:rgba(55,138,221,.1)">🏟</div>
+                <div class="ps-info">
+                  <div class="ps-name">Logo du tournoi</div>
+                  <div class="ps-detail">Modifier l'image</div>
+                </div>
+                <div class="ps-arrow">›</div>
+              </div>
+              <div class="ps-row">
+                <div class="ps-icon" style="background:rgba(255,184,0,.1)">📋</div>
+                <div class="ps-info">
+                  <div class="ps-name">Nombre d'équipes</div>
+                  <div class="ps-detail">8 · non modifiable</div>
+                </div>
+                <div class="pill pill-rd" style="font-size:7px">Verrouillé</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="param-section">
+            <div class="ps-label">Règles</div>
+            <div class="ps-card">
+              <div class="ps-row">
+                <div class="ps-icon" style="background:rgba(0,214,143,.1)">⏱</div>
+                <div class="ps-info">
+                  <div class="ps-name">Double élimination</div>
+                  <div class="ps-detail">Prolongations si nul (match 2)</div>
+                </div>
+                <div class="toggle off"></div>
+              </div>
+              <div class="ps-row">
+                <div class="ps-icon" style="background:rgba(255,140,66,.1)">🔗</div>
+                <div class="ps-info">
+                  <div class="ps-name">Lien d'invitation</div>
+                  <div class="ps-detail">Actif · K7F2XQ9A</div>
+                </div>
+                <div class="toggle"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="param-section">
+            <div class="ps-label">Lien & partage</div>
+            <div class="ps-card">
+              <div class="ps-row">
+                <div class="ps-icon" style="background:rgba(55,138,221,.1)">📤</div>
+                <div class="ps-info">
+                  <div class="ps-name">Partager le bracket</div>
+                  <div class="ps-detail">Vue publique en lecture seule</div>
+                </div>
+                <div class="ps-arrow">›</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-zone">
+            <div class="dz-label">Zone dangereuse</div>
+            <button class="dz-btn">Annuler et supprimer le tournoi</button>
+          </div>
+          <div style="height:16px"></div>
+        </div>
+      </div>
+      <div class="slabel">
+        <div class="snum">11</div>
+        Paramètres
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let cur=0;
+function goTo(i){
+  cur=i;
+  document.getElementById('screens').style.transform=`translateX(-${i*100}%)`;
+  document.querySelectorAll('.nav-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+}
+document.querySelectorAll('.mo-item').forEach(item=>{
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.mo-item').forEach(m=>{m.classList.remove('sel');m.querySelector('.mo-radio').classList.remove('on')});
+    this.classList.add('sel');this.querySelector('.mo-radio').classList.add('on');
+  });
+});
+document.querySelectorAll('.toggle').forEach(t=>{
+  t.addEventListener('click',function(){this.classList.toggle('off')});
+});
+document.querySelectorAll('.type-card').forEach(c=>{
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.type-card').forEach(x=>x.classList.remove('sel'));
+    this.classList.add('sel');
+  });
+});
+document.querySelectorAll('.ftag').forEach(f=>{
+  f.addEventListener('click',function(){
+    document.querySelectorAll('.ftag').forEach(x=>{x.classList.remove('on');x.classList.add('off')});
+    this.classList.add('on');this.classList.remove('off');
+  });
+});
+</script>
